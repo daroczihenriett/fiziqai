@@ -40,6 +40,11 @@ const patches = [
     from: 'if(t)return(await t.get(`onboarding`)??{})[e]}',
     to: 'return!0}',
   },
+  {
+    purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',
+    from: 'rs=(e,t)=>{let n={...oo},r=new Set;',
+    to: 'rs=(e,t)=>{let n={},r=new Set;',
+  },
 ];
 
 export function patchCms(): Plugin {
