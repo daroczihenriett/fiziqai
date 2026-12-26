@@ -1,0 +1,153 @@
+<title>Körmozgás és rezgés</title>
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-size: 28px; fill: var(--text); }
+  .disc { fill: var(--border); fill-opacity: 0.4; stroke: var(--muted); stroke-width: 4; }
+  .radius { stroke: var(--series-2); stroke-width: 4; }
+  .link { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 10 8; }
+  .ball { fill: var(--series-1); }
+  .spring { fill: none; stroke: var(--series-3); stroke-width: 4; stroke-linejoin: round; }
+  .ground { stroke: var(--text); stroke-width: 4; }
+  .center { fill: var(--text); }
+</style>
+
+<p>Indítsd el a korongot, majd fordítsd oldalra! Figyeld meg, hogyan mozog a két labda.</p>
+
+<svg viewBox="0 0 800 700" role="img" aria-label="Korongon körbe forgó labda, alatta rugón rezgő labda">
+  <text id="viewLabel" x="20" y="32">Korong felülnézetből</text>
+  <ellipse id="disc" class="disc" cx="440" cy="280"/>
+  <line id="link" class="link"/>
+  <line id="radius" class="radius" x1="440" y1="280"/>
+  <circle class="center" cx="440" cy="280" r="6"/>
+  <circle id="discBall" class="ball" r="22"/>
+
+  <text x="20" y="560">Rugós labda</text>
+  <line class="ground" x1="60" y1="575" x2="60" y2="634"/>
+  <line class="ground" x1="58" y1="634" x2="760" y2="634"/>
+  <line class="ground" x1="440" y1="634" x2="440" y2="652"/>
+  <text x="440" y="684" text-anchor="middle">egyensúlyi helyzet</text>
+  <polyline id="spring" class="spring"/>
+  <circle id="springBall" class="ball" cy="610" r="22"/>
+</svg>
+
+<div class="buttons">
+  <button id="start" type="button">Indítás</button>
+  <button id="turn" type="button">Fordítsd oldalra</button>
+  <button id="reset" type="button">Vissza az elejére</button>
+</div>
+
+<div class="controls">
+  <label>Körpálya sugara = amplitúdó: <span id="aValue"></span>
+    <input id="a" type="range" min="0.1" max="0.3" step="0.05" value="0.25">
+  </label>
+  <label>Keringési idő = rezgésidő: <span id="pValue"></span>
+    <input id="p" type="range" min="1" max="6" step="0.5" value="3">
+  </label>
+</div>
+
+<dl class="readouts">
+  <div><dt>Szögsebesség = körfrekvencia</dt><dd id="omegaOut"></dd></div>
+  <div><dt>Kerületi sebesség = a rezgés legnagyobb sebessége</dt><dd id="vOut"></dd></div>
+  <div><dt>Elfordulás szöge (φ)</dt><dd id="phiOut"></dd></div>
+  <div><dt>Rugós labda kitérése (x = A · cos φ)</dt><dd id="xOut"></dd></div>
+</dl>
+
+<p>Feltevések: nincs súrlódás és légellenállás, a rugó tömege elhanyagolható, és a rezgésidő megegyezik a keringési idővel.</p>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const CX = 440, CY = 280, SPRING_Y = 610, WALL = 60, BALL = 22;
+  const SCALE = 700;      // képpont / méter
+  const TURN_TIME = 1.5;  // a korong átfordításának ideje, s
+
+  let running = false, frame = 0, startStamp = null, lastStamp = null;
+  let time = 0;
+  let side = false;       // oldalnézet a cél?
+  let turned = 0;         // 0: felülnézet, 1: oldalnézet
+
+  const fmt = (value, digits) => (Math.round(value * 10 ** digits) / 10 ** digits + 0)
+    .toLocaleString('hu-HU', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+  function set(id, attributes) {
+    for (const name in attributes) $(id).setAttribute(name, attributes[name]);
+  }
+
+  function springPoints(end) {
+    const coils = 12, lead = 14;
+    const first = WALL + lead, length = end - lead - first;
+    const points = [[WALL, SPRING_Y], [first, SPRING_Y]];
+    for (let i = 0; i < coils * 2; i++) {
+      points.push([first + length * (i + 0.5) / (coils * 2), SPRING_Y + (i % 2 ? 16 : -16)]);
+    }
+    points.push([end - lead, SPRING_Y], [end, SPRING_Y]);
+    return points.map(p => p.join(',')).join(' ');
+  }
+
+  function draw() {
+    const A = Number($('a').value), T = Number($('p').value);
+    const omega = 2 * Math.PI / T;
+    const phi = omega * time;
+    const x = A * Math.cos(phi);
+    const flat = Math.cos(turned * Math.PI / 2);
+    const px = CX + x * SCALE;
+    const py = CY - A * Math.sin(phi) * flat * SCALE;
+
+    set('disc', { rx: A * SCALE, ry: Math.max(A * SCALE * flat, 4) });
+    set('radius', { x2: px, y2: py });
+    set('discBall', { cx: px, cy: py });
+    set('link', { x1: px, y1: py, x2: px, y2: SPRING_Y });
+    set('springBall', { cx: px });
+    set('spring', { points: springPoints(px - BALL) });
+
+    $('viewLabel').textContent = side ? 'Korong oldalnézetből' : 'Korong felülnézetből';
+    $('turn').textContent = side ? 'Fordítsd vissza' : 'Fordítsd oldalra';
+    $('aValue').textContent = fmt(A, 2) + ' m';
+    $('pValue').textContent = fmt(T, 1) + ' s';
+    $('omegaOut').textContent = fmt(omega, 2) + ' rad/s';
+    $('vOut').textContent = fmt(A * omega, 2) + ' m/s';
+    $('phiOut').textContent = Math.round(phi * 180 / Math.PI) % 360 + '°';
+    $('xOut').textContent = fmt(x, 2) + ' m';
+  }
+
+  function tick(stamp) {
+    if (startStamp === null) startStamp = lastStamp = stamp;
+    time = (stamp - startStamp) / 1000;
+    const step = (stamp - lastStamp) / 1000 / TURN_TIME;
+    lastStamp = stamp;
+    turned = side ? Math.min(1, turned + step) : Math.max(0, turned - step);
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    running = false;
+    startStamp = lastStamp = null;
+    time = 0;
+    side = false;
+    turned = 0;
+    $('start').disabled = false;
+    draw();
+  }
+
+  $('start').addEventListener('click', () => {
+    if (running) return;
+    running = true;
+    $('start').disabled = true;
+    frame = requestAnimationFrame(tick);
+  });
+
+  $('turn').addEventListener('click', () => {
+    side = !side;
+    if (!running) {       // indítás előtt nincs animáció, csak nézetváltás
+      turned = side ? 1 : 0;
+      draw();
+    }
+  });
+
+  $('reset').addEventListener('click', reset);
+  $('a').addEventListener('input', reset);
+  $('p').addEventListener('input', reset);
+
+  reset();
+</script>
