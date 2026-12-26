@@ -47,6 +47,15 @@ export const config: CmsConfig = {
     branch: 'main',
     base_url: loginUrl,
     auth_methods: ['oauth'],
+    // Saving a lesson has a better one, see commitMessage.ts
+    commit_messages: {
+      create: '{{fields.title}}: új tétel',
+      update: '{{fields.title}}: módosítás',
+      delete: '{{fields.title}}: törölve',
+      uploadMedia: 'Feltöltve: {{path}}',
+      updateMedia: 'Módosítva: {{path}}',
+      deleteMedia: 'Törölve: {{path}}',
+    },
   },
   site_url: siteOrigin + basePath,
   app_title: 'Fizikatételek',

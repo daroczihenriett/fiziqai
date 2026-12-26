@@ -4,13 +4,19 @@ import {workerUrl} from './worker';
 // loss of this one. The CMS backs them up in the browser after every change, and this copies those
 // backups to the Worker and back.
 
-type Values = {title?: string; topic?: string; body?: string; sidebar_position?: number};
+export type Values = {
+  title?: string;
+  topic?: string;
+  draft?: boolean;
+  sidebar_position?: number;
+  body?: string;
+};
 
 /** A saved lesson, in the format of the CMS */
 type Entry = {locales: {_default: {content: Values}}};
 
 /** An unsaved lesson, in the format of the CMS. The keys of the files are used in the values. */
-type Draft = {
+export type Draft = {
   collectionName: string;
   /** The name of the lesson, or a generated one if it has never been saved */
   slug: string;

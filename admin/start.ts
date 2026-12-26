@@ -6,6 +6,7 @@ import CMS from '@sveltia/cms';
 
 import {parseLesson} from '../src/markdown/parseLesson';
 import ChartTable from './ChartTable';
+import {describeCommits} from './commitMessage';
 import {registerComponents} from './components';
 import {config} from './config';
 import {startDraftSync} from './draftSync';
@@ -25,6 +26,7 @@ CMS.registerPreviewTemplate('home', LessonPreview);
 connectPreview();
 fixEditor();
 startDraftSync();
+describeCommits();
 
 CMS.registerValidator({
   validate: ({collection, data}) => {

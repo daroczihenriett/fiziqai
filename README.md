@@ -32,7 +32,7 @@ To try the editor on this computer, without GitHub, open <http://localhost:3000/
 | `admin/`           | The editor: configuration, forms, formula editor and AI. Built to `static/admin` |
 | `worker/`          | Cloudflare Worker for the GitHub login, the AI and the unsaved drafts           |
 
-Unsaved text is stored in the browser within about a second, and in the cloud a few seconds later (`admin/draftSync.ts`). It is removed when the lesson is saved, which is a commit to the `main` branch. If a lesson was changed on two devices at once, or saved on one while it had unsaved text on the other, the second version is kept as a new, hidden lesson. The editor works in one tab at a time.
+Unsaved text is stored in the browser within about a second, and in the cloud a few seconds later (`admin/draftSync.ts`). It is removed when the lesson is saved, which is a commit to the `main` branch. AI writes the message of the commit in Hungarian, because the editor shows it among the earlier versions of the lesson (`admin/commitMessage.ts`). If a lesson was changed on two devices at once, or saved on one while it had unsaved text on the other, the second version is kept as a new, hidden lesson. The editor works in one tab at a time.
 
 A simulation is one text file with its HTML, styles and script. The author has them made with AI in the editor, and `src/components/Simulation.tsx` runs them in a sandboxed frame, without access to the network or to the login of the author.
 

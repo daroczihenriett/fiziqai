@@ -41,6 +41,16 @@ const patches = [
     to: 'return!0}',
   },
   {
+    purpose: 'Takes the message of a commit from commitMessage.ts',
+    from: 'prompt_commit_messages:a}=r,o=Vf(Bf(e,t,r),n,a);',
+    to: 'prompt_commit_messages:a}=r,o=globalThis.takeCommitMessage()??Vf(Bf(e,t,r),n,a);',
+  },
+  {
+    purpose: 'Shows these messages among the earlier versions of a lesson',
+    from: 's=R(()=>!!j2()),c=R(()=>n.current?.originalEntry)',
+    to: 's=R(()=>!0),c=R(()=>n.current?.originalEntry)',
+  },
+  {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',
     from: 'rs=(e,t)=>{let n={...oo},r=new Set;',
     to: 'rs=(e,t)=>{let n={},r=new Set;',

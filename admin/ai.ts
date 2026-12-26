@@ -43,6 +43,44 @@ Reply with only the content of the <body>: no explanation, no code fence, no <ht
 - Keep it simple: what the teacher asked for and nothing else, in at most 200 lines.
 - When you change an existing simulation, reply with the whole new version, and keep everything the teacher did not ask to change.`;
 
+const changeInstructions = `You write one entry for the list of the earlier versions of a Hungarian physics lesson, so that its teacher can later find the version they need. You get the parts of the text that were removed and those that were added. A part that was edited is in both: compare the two, and only the difference counts.
+
+Reply in Hungarian, in plain text.
+
+First line: what changed, as a noun phrase of at most 45 characters that starts with a lowercase letter and has no full stop. It is shown after the title of the lesson. If there were several changes, name the most important one or two.
+
+If there were at least two separate changes, add an empty line and then one short line for each, beginning with "- ", at most 5. If there was one change, stop after the first line.
+
+Name the subject of the change, e.g. what the question or the example is about. Do not tell where it is in the lesson, do not mention what stayed the same, and do not mention markup.
+
+Examples of the first line:
+új szimuláció a körmozgásról
+elírás javítva: „gyorsulás”
+új példa a sebességmérőről, pontosabb képlet az útra
+törölve a villamosos feladat`;
+
+/** Describes the difference between two versions of a lesson in Hungarian. */
+export async function describeChange(
+  removed: string,
+  added: string,
+  timeout: number,
+): Promise<string> {
+  const message = await createClient().messages.create(
+    {
+      // Cheap and fast enough to wait for. The Hungarian of Haiku was not good enough.
+      model: 'claude-sonnet-5-6',
+      max_tokens: 1500,
+      output_config: {effort: 'low'},
+      system: changeInstructions,
+      messages: [
+        {role: 'user', content: `<removed>\n${removed}\n</removed>\n\n<added>\n${added}\n</added>`},
+      ],
+    },
+    {timeout, maxRetries: 0},
+  );
+  return getAnswer(message);
+}
+
 export function writeFormula(request: string, photos: File[]): Promise<string> {
   return askClaude(formulaInstructions, request || 'Írd át a képen látható képletet.', photos, 'low');
 }
@@ -99,15 +137,8 @@ async function askClaude(
   photos: File[],
   effort: 'low' | 'medium',
 ): Promise<string> {
-  const client = new Anthropic({
-    baseURL: workerUrl,
-    // The Worker adds the real key, see worker.ts
-    apiKey: 'added-by-the-worker',
-    dangerouslyAllowBrowser: true,
-    fetch: (input, init) => window.fetch(input, init),
-  });
-  const message = await client.beta.messages
-    .stream({
+  const message = await createClient()
+    .beta.messages.stream({
       model: aiModel,
       max_tokens: 32000,
       output_config: {effort},
@@ -126,7 +157,20 @@ async function askClaude(
       ],
     })
     .finalMessage();
+  return getAnswer(message);
+}
 
+function createClient() {
+  return new Anthropic({
+    baseURL: workerUrl,
+    // The Worker adds the real key, see worker.ts
+    apiKey: 'added-by-the-worker',
+    dangerouslyAllowBrowser: true,
+    fetch: (input, init) => window.fetch(input, init),
+  });
+}
+
+function getAnswer(message: Anthropic.Message | Anthropic.Beta.BetaMessage): string {
   const answer = message.content
     .map((block) => (block.type === 'text' ? block.text : ''))
     .join('')
