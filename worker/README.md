@@ -27,7 +27,7 @@ A small [Cloudflare Worker](https://developers.cloudflare.com/workers/), which t
    - Repository permissions: **Contents: Read and write**
    - Where can this GitHub App be installed: **Any account**. Otherwise only its owner can log in, not the collaborators.
 
-   On the page of the new app, copy the **Client ID** and select **Generate a new client secret**: step 4 asks for both. Then install the app on the same account, for this repository only.
+   On the page of the new app, copy the **Client ID** and select **Generate a new client secret**: step 4 asks for both. Then select **Install App**, and install it on the same account, for this repository only. Without this, logging in and reading work, but saving fails with "Resource not accessible by integration".
 
 3. **Get a Claude API key** at <https://platform.claude.com/settings/keys>. Buy a small prepaid credit and leave auto-reload off, so that the credit is also the limit of the costs.
 
