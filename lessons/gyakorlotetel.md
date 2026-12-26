@@ -1,7 +1,7 @@
 ---
-sidebar_position: 99
+sidebar_position: 1
 title: Gyakorlótétel
-topic: Mechanika
+topic: Gyakorlás
 status: in-progress
 ---
 

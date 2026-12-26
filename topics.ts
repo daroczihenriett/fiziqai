@@ -7,4 +7,6 @@ export const topics = [
   'Rezgések és hullámok',
   'Atom- és magfizika',
   'Csillagászat',
+  // Only for trying out the editor, never published
+  'Gyakorlás',
 ];
