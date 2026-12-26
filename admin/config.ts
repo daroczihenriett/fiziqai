@@ -41,6 +41,9 @@ const lessonBody: Field = {
   editor_components: ['formula', 'table', ...blocks],
 };
 
+/** For the authors: it is not in the menu of the site, only in that of the editor */
+export const guidePath = `${basePath}utmutato`;
+
 export const config: CmsConfig = {
   load_config_file: false,
   backend: {
@@ -169,6 +172,14 @@ export const config: CmsConfig = {
         {name: 'title', label: 'Cím'},
         {...lessonBody, editor_components: ['formula', 'table', 'lesson-list', ...blocks]},
       ],
+    },
+    {
+      name: 'guide',
+      label: 'Útmutató',
+      icon: 'help',
+      file: 'lessons/utmutato.md',
+      preview_path: guidePath,
+      fields: [{name: 'title', label: 'Cím'}, lessonBody],
     },
   ],
 };

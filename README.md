@@ -21,7 +21,7 @@ To try the editor on this computer, without GitHub, open <http://localhost:3000/
 
 | Place              | Content                                                                         |
 | ------------------ | ------------------------------------------------------------------------------- |
-| `lessons/`         | The lessons and the home page. The editor writes these files.                   |
+| `lessons/`         | The lessons, the home page and the guide for the authors (`utmutato.md`). The editor writes these files. |
 | `static/images/`   | Images of the lessons                                                           |
 | `static/simulations/` | The simulations, one file each                                               |
 | `topics.ts`        | Topics of the menu, in order                                                    |

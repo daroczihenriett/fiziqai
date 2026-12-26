@@ -48,7 +48,7 @@ async function writeMessage(key: string): Promise<string | undefined> {
   }
   const before = draft.baseEntry.locales._default.content;
   const after = draft.currentValues._default;
-  const title = draft.collectionName === '_singletons' ? 'Kezdőlap' : after.title;
+  const title = key === '_singletons/home' ? 'Kezdőlap' : after.title;
   const settings = describeSettings(before, after);
 
   const [removed, added] = compareTexts(

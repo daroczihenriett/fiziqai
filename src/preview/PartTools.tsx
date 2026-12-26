@@ -17,6 +17,9 @@ type PartToolsProps = {
   onAction: (action: PreviewMessage) => void;
 };
 
+/** Stands for the title, which has no source in the text, but the first part can be inserted below it */
+const titleIndex = -1;
+
 /** Buttons on the part of the lesson under the pointer: edit, rewrite with AI, insert below. */
 export default function PartTools({lesson, parts, onAction}: PartToolsProps) {
   const [active, setActive] = useState<number>();
@@ -29,9 +32,10 @@ export default function PartTools({lesson, parts, onAction}: PartToolsProps) {
       if (type === 'pointerover' && (menuOpen || pointerType === 'touch')) {
         return;
       }
+      const isTitle = element?.firstElementChild?.contains(target as Node);
       const index = getParts(element).findIndex((part) => part.contains(target as Node));
-      if (index >= 0) {
-        setActive(index);
+      if (isTitle || index >= 0) {
+        setActive(isTitle ? titleIndex : index);
         setMenuOpen(false);
       }
     };
@@ -59,21 +63,29 @@ export default function PartTools({lesson, parts, onAction}: PartToolsProps) {
     );
   }
 
-  const part = active === undefined ? undefined : parts[active];
-  const element = active === undefined ? undefined : getParts(lesson.current)[active];
-  if (active === undefined || !part || !element) {
+  if (active === undefined) {
+    return null;
+  }
+  const isTitle = active === titleIndex;
+  const part = isTitle ? {start: 0, end: 0} : parts[active];
+  const element = isTitle
+    ? (lesson.current?.firstElementChild as HTMLElement | null)
+    : getParts(lesson.current)[active];
+  if (!part || !element) {
     return null;
   }
   return (
     <div className={styles.frame} style={{top: element.offsetTop, height: element.offsetHeight}}>
-      <div className={styles.actions}>
-        <button type="button" onClick={() => onAction({type: 'edit', part: active})}>
-          Szerkesztés
-        </button>
-        <button type="button" onClick={() => onAction({type: 'rewrite', part: active, ...part})}>
-          ✨ AI
-        </button>
-      </div>
+      {!isTitle && (
+        <div className={styles.actions}>
+          <button type="button" onClick={() => onAction({type: 'edit', part: active})}>
+            Szerkesztés
+          </button>
+          <button type="button" onClick={() => onAction({type: 'rewrite', part: active, ...part})}>
+            ✨ AI
+          </button>
+        </div>
+      )}
       <div className={styles.insert}>
         <button
           type="button"

@@ -9,10 +9,14 @@ import rehypeDecimalComma from './src/markdown/rehypeDecimalComma';
 import remarkLessonBlocks from './src/markdown/remarkLessonBlocks';
 import {generateSidebar} from './src/sidebar';
 
+/** The pages that are not lessons, by their name in admin/config.ts */
+const pages: Record<string, string> = {'index.md': 'home', 'utmutato.md': 'guide'};
+
 /** Opens the lesson in the editor. `pathname://` makes it an ordinary link, outside of Docusaurus. */
 function getEditUrl(docPath: string) {
-  const entry =
-    docPath === 'index.md' ? '_singletons/entries/home' : `lessons/entries/${docPath.replace('.md', '')}`;
+  const entry = pages[docPath]
+    ? `_singletons/entries/${pages[docPath]}`
+    : `lessons/entries/${docPath.replace('.md', '')}`;
   return `pathname://${basePath}admin/index.html#/collections/${entry}`;
 }
 
@@ -46,7 +50,7 @@ const config: Config = {
     emoji: false,
     parseFrontMatter: async (file) => {
       const {frontMatter, content} = await file.defaultParseFrontMatter(file);
-      // Every lesson has a topic, the home page does not
+      // Every lesson has a topic, the home page and the guide do not
       const isHidden = 'topic' in frontMatter && frontMatter.status !== 'published';
       return {frontMatter: {...frontMatter, draft: isHidden}, content: removeNotes(content)};
     },

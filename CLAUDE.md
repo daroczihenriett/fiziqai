@@ -10,6 +10,7 @@ Hungarian physics lessons for a secondary school student, built with Docusaurus.
 - The preview must stay identical to the published page: both use the plugins in `src/markdown/`, and any other Markdown plugin has to be added to both `docusaurus.config.ts` and `src/markdown/parseLesson.ts`.
 - A mistake in a lesson must never stop the build, because the author does not see the build log. Report it with `file.message()`, so that the editor refuses to save it.
 - Unsaved text must never be lost, not even if the browser crashes: this has to be at least as safe as Google Docs. After changing `admin/draftSync.ts` or `admin/patchCms.ts`, test it by reloading, by killing the browser during nonstop typing, offline, in two tabs, and on two devices: typing while the version of the other one arrives, changing both before or during a synchronization, and continuing a draft after a newer version of the lesson has been saved.
+- `lessons/utmutato.md` is the guide of the authors. When the editor changes, keep its texts and the names of the buttons in it correct.
 - Keep it simple: no new dependency or abstraction unless a lesson or the author needs it now.
 - `@sveltia/cms` and `mathlive` are pinned, because `admin/patchCms.ts`, `admin/editorPane.ts`, `admin/editorFixes.ts` and `admin/editor.css` depend on the inner structure of the editor. After an update, check that opening and saving a lesson leaves the untouched parts of the file as they were.
 - Do not invent links, videos, licences or historical claims. Open and check every source.
