@@ -1,0 +1,24 @@
+# Opened by a button of the editor, see admin/start.ts
+name: Hiba vagy ötlet
+description: Valami nem működik, vagy lehetne jobb
+# Without this, nobody would be notified of it
+assignees: [daroczig]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A legfelső mezőbe írj egy rövid címet, ide pedig azt, hogy mi a gond vagy az ötlet. A végén a zöld gombbal küldheted el.
+
+        Ezt bárki elolvashatja, ezért személyes dolgot ne írj bele, és a képernyőképen se legyen ilyen.
+  - type: textarea
+    id: details
+    attributes:
+      label: Mi történt, vagy mi lenne jobb?
+      description: Hibánál írd le azt is, melyik tételnél voltál, és mire kattintottál. Képernyőképet is beilleszthetsz.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Eszköz
+      description: Magától kitöltődik, nem kell vele foglalkoznod.

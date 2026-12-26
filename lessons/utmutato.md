@@ -89,3 +89,9 @@ Pirossal ott van a mező neve alatt, mi a gond. A szöveg hibáit, például egy
 ### …telefonról dolgoznék?
 
 Ugyanott, ugyanazzal a fiókkal bejelentkezve megy. A szerkesztés és az előnézet között a szem ikonnal válthatsz.
+
+### …valami nem működik, vagy van egy ötletem?
+
+Számítógépen kattints a felső sávban a felkiáltójeles szövegbuborékra, telefonon a ☰ menüben a **Hiba vagy ötlet** sorra, és írd le pár mondatban. Ha éppen egy tétel van nyitva, előbb lépj vissza a bal felső ← nyíllal, a szöveged megmarad.
+
+Az űrlap a GitHubon nyílik meg. Az oldal fejlesztője értesítést kap róla, és ugyanott válaszol, amiről te is értesítést kapsz.

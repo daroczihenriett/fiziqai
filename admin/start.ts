@@ -4,6 +4,7 @@ import './translations';
 
 import CMS from '@sveltia/cms';
 
+import {repository} from '../settings';
 import {parseLesson} from '../src/markdown/parseLesson';
 import ChartTable from './ChartTable';
 import {describeCommits} from './commitMessage';
@@ -25,6 +26,14 @@ CMS.registerPreviewTemplate('lessons', LessonPreview);
 CMS.registerPreviewTemplate('home', LessonPreview);
 CMS.registerPreviewTemplate('guide', LessonPreview);
 CMS.registerCustomPage({id: 'guide', label: 'Útmutató', icon: 'help', url: guidePath});
+// The form is .github/ISSUE_TEMPLATE/feedback.yml
+CMS.registerCustomPage({
+  id: 'feedback',
+  label: 'Hiba vagy ötlet',
+  icon: 'feedback',
+  url: `https://github.com/${repository}/issues/new?template=feedback.yml&device=${encodeURIComponent(navigator.userAgent)}`,
+  newTab: true,
+});
 connectPreview();
 fixEditor();
 startDraftSync();
