@@ -79,6 +79,11 @@ body:not(:has(.content-editor)) .draft-status {
   display: none;
 }
 
+/* Long titles wrap earlier, so that all the columns fit on a laptop */
+.table-view [role='grid'] .grid-cell.title .label {
+  max-width: 280px !important;
+}
+
 /* The help button opens the finished guide, so its file does not have to be in the menu */
 .sui.treeitem[role='treeitem'][data-label='Útmutató'] {
   display: none;

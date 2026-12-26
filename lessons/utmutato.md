@@ -7,7 +7,7 @@ unlisted: true
 
 ## Így dolgozunk együtt
 
-Minden tételnek van egy **állapota**. A szerkesztőben a tételek listája eszerint van csoportosítva, így látszik, ki következik.
+Minden tételnek van egy **állapota**. Ebből látszik, ki következik. Ha a szerkesztőben a tételek listája nem eszerint van csoportosítva, a lista fölött a **Csoportosítás** menüben válaszd az **Állapot** sort.
 
 | Állapot | Mit jelent? | Ki következik? |
 | --- | --- | --- |

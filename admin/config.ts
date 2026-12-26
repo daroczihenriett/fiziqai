@@ -132,9 +132,11 @@ export const config: CmsConfig = {
       table_columns: [
         '_summary',
         'topic',
+        // The list can also be grouped by topic, and the CMS remembers that
+        'status',
         // Shows the number of notes in the text, see fixList() in editorFixes.ts
         {field: '{{body}}', label: 'Megjegyzések'},
-        {field: 'commit_author', label: 'Utoljára szerkesztette'},
+        {field: 'commit_author', label: 'Mentette'},
         {field: 'commit_date', label: 'Mikor'},
       ],
       preview_path: `${basePath.slice(1)}{{slug}}`,
