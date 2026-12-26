@@ -1,7 +1,7 @@
 import type {Plugin} from 'vite';
 
 /**
- * Corrections to the code of the CMS that no option or API covers. All of them make sure that
+ * Corrections to the code of the CMS that no option or API covers, most of them to make sure that
  * unsaved text is never lost. The build stops if an update of the CMS changes the code around them.
  */
 const patches = [
@@ -34,6 +34,11 @@ const patches = [
     purpose: 'Gives draftSync.ts access to the backups',
     from: '};n(()=>{D.current&&v(()=>E()?.ready())',
     to: '};globalThis.draftBackups={isReady:tn,getAll:nn,put:O,remove:k};n(()=>{D.current&&v(()=>E()?.ready())',
+  },
+  {
+    purpose: 'Counts the news of the CMS as seen, so its banners about languages and phones do not appear',
+    from: 'if(t)return(await t.get(`onboarding`)??{})[e]}',
+    to: 'return!0}',
   },
 ];
 

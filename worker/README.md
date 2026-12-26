@@ -21,9 +21,9 @@ A small [Cloudflare Worker](https://developers.cloudflare.com/workers/), which t
 2. **Register a GitHub App** at <https://github.com/settings/apps/new>, in the account that owns the repository:
 
    - Homepage URL: the address of the site
-   - Callback URL: `<address of the Worker>/callback`
+   - Redirect URI (it used to be called callback URL): `<address of the Worker>/callback`, without wildcard matching
    - Expire user authorization tokens: on
-   - Webhook: off
+   - Webhook: turn off **Active**, then it needs no URL
    - Repository permissions: **Contents: Read and write**
    - Where can this GitHub App be installed: **Any account**. Otherwise only its owner can log in, not the collaborators.
 
