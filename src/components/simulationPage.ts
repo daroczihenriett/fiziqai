@@ -38,7 +38,10 @@ export function getColors(): Record<string, string> {
   );
 }
 
+// The frame is as tall as the page in it. A scrollbar would make the page narrower, so its drawing
+// shorter, and the frame would be sized to that, leaving no room for the page without the scrollbar.
 const styles = `
+html { scrollbar-width: none; }
 body { display: flow-root; margin: 0; padding: 12px 20px 16px; color: var(--text); background: var(--surface); font: 17px / 1.5 system-ui, sans-serif; }
 svg, canvas { display: block; width: 100%; }
 p { margin: 8px 0; }
