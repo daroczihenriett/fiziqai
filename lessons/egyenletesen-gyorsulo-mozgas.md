@@ -1,7 +1,7 @@
 ---
-title: Egyenletesen gyorsuló mozgás
-topic: Mechanika
 sidebar_position: 1
+title: Egyenletesen gyorsuló mozgás (demo)
+topic: Mechanika
 draft: false
 ---
 
