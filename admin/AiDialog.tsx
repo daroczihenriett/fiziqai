@@ -5,6 +5,7 @@ import {writePart} from './ai';
 import AiRequest from './AiRequest';
 import LessonFrame from './LessonFrame';
 import {openDialog} from './openDialog';
+import {findUnknownSimulations} from './simulations';
 
 type Lesson = {title: string; body: string; images: Record<string, string>};
 
@@ -28,7 +29,10 @@ type AiDialogProps = {
 function AiDialog({lesson, part, onClose}: AiDialogProps) {
   const [proposal, setProposal] = useState('');
   const shown = proposal || part;
-  const problems = proposal ? parseLesson(proposal).problems : [];
+  const problems = [
+    ...parseLesson(proposal).problems,
+    ...findUnknownSimulations(proposal, lesson.body),
+  ];
   return (
     <>
       <h2>{part ? 'Módosítás AI-jal' : 'Új rész AI-jal'}</h2>
@@ -53,7 +57,7 @@ function AiDialog({lesson, part, onClose}: AiDialogProps) {
       )}
       {problems.length > 0 && <p className="error">{problems.join(' ')} Kérd újra!</p>}
       <footer className="buttons">
-        <button type="button" className="button" onClick={() => onClose(null)}>
+        <button type="button" className="button cancel" onClick={() => onClose(null)}>
           {proposal ? 'Elvetés' : 'Mégse'}
         </button>
         <button

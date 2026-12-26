@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 
-import {getTitle, setTitle} from '../src/components/simulation/generatedPage';
+import {getTitle, setTitle} from '../src/components/simulationPage';
 import {writeSimulation} from './ai';
 import AiRequest from './AiRequest';
 import LessonFrame from './LessonFrame';
@@ -20,6 +20,7 @@ function SimulationDialog({original, onClose}: SimulationDialogProps) {
   const [code, setCode] = useState(original);
   const [name, setName] = useState(getTitle(original));
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const [url, setUrl] = useState<string>();
   useEffect(() => {
     setError('');
@@ -43,9 +44,14 @@ function SimulationDialog({original, onClose}: SimulationDialogProps) {
         suggestions={error ? ['Javítsd ki a hibát!'] : []}
         onSubmit={async (request, photos) => {
           const errorNote = error && `\n\nIt stopped with this error: ${error}`;
-          const newCode = await writeSimulation(code, request + errorNote, photos);
-          setCode(newCode);
-          setName(getTitle(newCode));
+          setBusy(true);
+          try {
+            const newCode = await writeSimulation(code, request + errorNote, photos);
+            setCode(newCode);
+            setName(getTitle(newCode));
+          } finally {
+            setBusy(false);
+          }
         }}
       />
       <p className="hint">Egy szimuláció általában fél-egy perc alatt készül el.</p>
@@ -65,13 +71,20 @@ function SimulationDialog({original, onClose}: SimulationDialogProps) {
       )}
       {error && <p className="error">Ez a szimuláció hibásan működik. Kérd meg az AI-t, hogy javítsa ki!</p>}
       <footer className="buttons">
-        <button type="button" className="button" onClick={() => onClose(null)}>
+        <button
+          type="button"
+          className="button cancel"
+          onClick={() => {
+            if (namedCode === original || confirm('Elveted, amit most készítettél?')) {
+              onClose(null);
+            }
+          }}>
           Mégse
         </button>
         <button
           type="button"
           className="button primary"
-          disabled={!code || namedCode === original}
+          disabled={busy || namedCode === original}
           onClick={() => onClose(namedCode)}>
           {original ? 'Csere erre' : 'Beszúrás'}
         </button>

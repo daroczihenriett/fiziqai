@@ -1,7 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 
-import {simulationTitles} from '../src/simulations/titles';
+import {getTitle} from '../src/components/simulationPage';
 import markup from './markup.md?raw';
+import {simulationTitles} from './simulations';
 import {workerUrl} from './worker';
 
 export const aiModel = 'claude-opus-5-6';
@@ -59,7 +60,11 @@ export async function writeSimulation(
     photos,
     'medium',
   );
-  return answer.replace(/^```\w*\n|\n```$/g, '');
+  const newCode = answer.replace(/^```\w*\n|\n```$/g, '');
+  if (!getTitle(newCode)) {
+    throw new Error(`Not a simulation: ${answer}`);
+  }
+  return newCode;
 }
 
 type Lesson = {title: string; body: string};

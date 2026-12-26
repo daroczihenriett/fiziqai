@@ -1,0 +1,16 @@
+.frame {
+  margin: 1.5rem 0;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  background: var(--site-surface);
+}
+
+.header {
+  padding: 1rem 1.4rem 0;
+}
+
+.frame iframe {
+  display: block;
+  width: 100%;
+  border-radius: var(--site-radius);
+}

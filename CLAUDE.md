@@ -17,18 +17,8 @@ Hungarian physics lessons for a secondary school student, built with Docusaurus.
 
 ## Simulations
 
-The author can have simulations made with AI in the editor (`admin/SimulationDialog.tsx`, instructions in `admin/ai.ts`). Their code comes from a model, and the site shares its origin with the GitHub token of the author, so it must only ever run in the frame of `GeneratedSimulation.tsx`: never add `allow-same-origin` to its `sandbox`, never loosen its content security policy, and never save the code as `.html`.
+A simulation is one file in `static/simulations/`: a `<title>`, a `<style>`, the HTML and a `<script>`. The author has them made with AI in the editor (`admin/SimulationDialog.tsx`). To write one by hand, follow the same instructions (`simulationInstructions` in `admin/ai.ts`), with `galilei-lejto.txt` as the example. `createPage()` in `src/components/simulationPage.ts` adds the colours of the site and the look of the controls.
 
-For anything more demanding, write a component:
+The code usually comes from a model, and the site shares its origin with the GitHub token of the author. So it must only ever run in the frame of `src/components/Simulation.tsx`: never add `allow-same-origin` to its `sandbox`, never loosen the content security policies in `simulationPage.ts` and `docusaurus.config.ts`, and never save the code as `.html`.
 
-1. Create `src/simulations/<name>/index.tsx`, using `galileo-ramp` as the example. The name is English, with hyphens.
-2. Add its Hungarian title to `src/simulations/titles.ts`, and the component to `src/simulations/index.tsx`. The editor offers it from then on.
-3. Build it from `src/components/simulation`: `SimulationFrame`, `Slider`, `SegmentedControl`, `Switch`, `useTimer`, `formatNumber`.
-
-Conventions:
-
-- Calculate the state from the elapsed time with the exact formula (`s = a/2 · t²`) whenever there is one, instead of stepping a physics engine. Use SI units and real time.
-- Keep the physics (constants and pure functions) apart from the drawing at the top of the file, and state the assumptions, e.g. rolling without slipping.
-- Draw with SVG in a fixed `viewBox` that is 800 units wide. Take colours from the `--site-*` variables in `src/css/custom.css` so that dark mode works. Only materials such as wood and steel have colours of their own, which must be visible in both modes.
-- The numbers shown must agree with the numbers in the lesson that embeds the simulation.
-- Nothing starts or makes sound before the user presses the start button, and sound is never the only signal.
+The numbers shown must agree with the text of every lesson that has the simulation.

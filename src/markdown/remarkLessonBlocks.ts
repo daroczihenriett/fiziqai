@@ -16,13 +16,14 @@ import {visit} from 'unist-util-visit';
 import type {VFile} from 'vfile';
 
 import type {ChartData} from '../components/Chart';
-import {simulationTitles} from '../simulations/titles';
 import {canTypeset} from './canTypeset';
 import {getEmbed} from './embeds';
 
 export const boxTypes = ['theorem', 'example', 'experiment', 'extra', 'exercise', 'solution'];
 const leafTypes = ['simulation', 'lesson-list'];
 const maxChartLines = 3;
+/** Until the lesson is saved, a new simulation has a temporary address */
+const simulationFile = /^(\/simulations\/\S+\.txt|blob:\S+)$/;
 
 /**
  * Turns the lesson-specific blocks (see admin/markup.md) into components, which are registered in
@@ -229,20 +230,12 @@ function transformLeaf(node: LeafDirective, file: VFile) {
     showProblem(node, `Ismeretlen rész: „${node.name}”.`, file);
   } else if (node.name === 'simulation' && !name) {
     showProblem(node, 'Válassz egy szimulációt, vagy készíts újat!', file);
-  } else if (node.name === 'simulation' && !isSimulation(name)) {
+  } else if (node.name === 'simulation' && !simulationFile.test(name)) {
     showProblem(node, `Nincs ilyen szimuláció: „${name}”.`, file);
   } else {
     node.data = {hName: node.name, hProperties: {name}};
   }
   node.children = [];
-}
-
-/**
- * A simulation of the site, or the file of one that was made in the editor, maybe not saved yet.
- * The first one was saved among the images.
- */
-function isSimulation(name: string): boolean {
-  return Object.hasOwn(simulationTitles, name) || /^(\/(simulations|images)\/\S+\.txt|blob:\S+)$/.test(name);
 }
 
 function checkFormula(node: InlineMath | Math, file: VFile) {

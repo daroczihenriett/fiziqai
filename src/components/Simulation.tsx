@@ -1,21 +1,31 @@
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {useEffect, useMemo, useRef, useState} from 'react';
 
-import type {PreviewMessage} from '../../preview/messages';
-import Problem from '../Problem';
-import {createPage, getColors, getTitle, type PageMessage} from './generatedPage';
-import styles from './SimulationFrame.module.css';
+import type {PreviewMessage} from '../preview/messages';
+import Problem from './Problem';
+import styles from './Simulation.module.css';
+import {createPage, getColors, getTitle, type PageMessage} from './simulationPage';
 
 /** The largest height that a simulation can ask for */
 const maxHeight = 1600;
 
+type SimulationProps = {
+  /** The file, e.g. `/simulations/galilei-lejto.txt` */
+  name: string;
+};
+
+export default function Simulation({name}: SimulationProps) {
+  // Another file is another simulation, which starts from its beginning
+  return <SimulationFrame key={name} name={name} />;
+}
+
 /**
- * A simulation that was made with AI in the editor. It runs in a frame that cannot use the network
- * and cannot reach the rest of the site, e.g. the login of the author. The file is not HTML, so it
- * cannot be opened outside of this frame either.
+ * The code is usually written by AI, so it runs in a frame that cannot use the network and cannot
+ * reach the rest of the site, e.g. the login of the author. The file is not HTML, so it cannot be
+ * opened outside of this frame either.
  */
-export default function GeneratedSimulation({file}: {file: string}) {
-  const url = useBaseUrl(file);
+function SimulationFrame({name}: SimulationProps) {
+  const url = useBaseUrl(name);
   const [code, setCode] = useState<string>();
   const [failed, setFailed] = useState(false);
   const [height, setHeight] = useState(400);
@@ -67,7 +77,6 @@ export default function GeneratedSimulation({file}: {file: string}) {
       </header>
       <iframe
         ref={frame}
-        className={styles.generated}
         title={`Szimuláció: ${title}`}
         sandbox="allow-scripts"
         srcDoc={page}

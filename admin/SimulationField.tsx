@@ -2,14 +2,14 @@ import CMS from '@sveltia/cms';
 import type {CustomFieldControlProps} from '@sveltia/cms';
 
 import {basePath} from '../settings';
-import {getTitle} from '../src/components/simulation/generatedPage';
-import {simulationTitles} from '../src/simulations/titles';
+import {getTitle} from '../src/components/simulationPage';
 import {openSimulationDialog} from './SimulationDialog';
+import {isUsedElsewhere, simulationTitles} from './simulations';
 
 // The CMS renders the form with its own copy of React
 const {useEffect, useState} = CMS.React;
 
-/** Choice of a ready simulation, or a new one made with AI, which is stored as a text file. */
+/** Choice of a simulation, or a new one made with AI, which is stored as a text file. */
 export default function SimulationField({
   value,
   onChange,
@@ -17,26 +17,36 @@ export default function SimulationField({
   getAsset,
 }: CustomFieldControlProps) {
   const name: string = value ?? '';
-  const isGenerated = name !== '' && !Object.hasOwn(simulationTitles, name);
-  const isSaved = isGenerated && !name.startsWith('blob:');
+  const isSaved = name.startsWith('/');
   const url = getAsset?.(name)?.url ?? (isSaved ? basePath + name.slice(1) : name);
 
-  const [current, setCurrent] = useState('');
+  const [code, setCode] = useState('');
   useEffect(() => {
-    setCurrent('');
-    if (isGenerated) {
+    let isCurrent = true;
+    setCode('');
+    if (url) {
       fetch(url)
         .then((response) => (response.ok ? response.text() : ''))
-        .then(setCurrent);
+        .then((text) => isCurrent && setCode(text));
     }
-  }, [isGenerated, url]);
+    return () => {
+      isCurrent = false;
+    };
+  }, [url]);
+
+  const choose = (newName: string) => {
+    if (!name.startsWith('blob:') || confirm('Lecseréled az új szimulációt, amit még nem mentettél?')) {
+      onChange(newName);
+    }
+  };
 
   const openDialog = async () => {
-    const code = await openSimulationDialog(current);
-    if (code) {
-      const fileName = isSaved ? name.split('/').at(-1)! : createFileName(code);
-      const text = new Blob([code], {type: 'text/plain'});
-      onChange(await addFile(text, {name: fileName, replace: isSaved}));
+    const newCode = await openSimulationDialog(code);
+    if (newCode) {
+      // Other lessons keep the old version, because their text belongs to that
+      const replace = isSaved && !isUsedElsewhere(name);
+      const fileName = replace ? name.split('/').at(-1)! : createFileName(newCode);
+      onChange(await addFile(new Blob([newCode], {type: 'text/plain'}), {name: fileName, replace}));
     }
   };
 
@@ -45,21 +55,23 @@ export default function SimulationField({
       <select
         aria-label="Szimuláció"
         value={name}
-        onChange={(event) => onChange(event.target.value)}>
-        <option value="">Válassz a kész szimulációk közül!</option>
+        onChange={(event) => choose(event.target.value)}>
+        <option value="">Válassz, vagy készíts újat!</option>
         {Object.entries(simulationTitles).map(([option, title]) => (
           <option key={option} value={option}>
-            {title}
+            {option === name && code ? getTitle(code) : title}
           </option>
         ))}
-        {isGenerated && <option value={name}>{getTitle(current) || 'Saját szimuláció'}</option>}
+        {name && !Object.hasOwn(simulationTitles, name) && (
+          <option value={name}>{getTitle(code) || 'Saját szimuláció'}</option>
+        )}
       </select>
       <button
         type="button"
         className="button"
-        disabled={isGenerated && !current}
+        disabled={name !== '' && !code}
         onClick={openDialog}>
-        {isGenerated ? '✨ Módosítás, átnevezés' : '✨ Új készítése'}
+        {name ? '✨ Módosítás, átnevezés' : '✨ Új készítése'}
       </button>
     </div>
   );

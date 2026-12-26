@@ -6,7 +6,7 @@ export type PageMessage =
 
 const titlePattern = /<title>(.*?)<\/title>/s;
 
-/** The name of a generated simulation, which is in its code */
+/** The name of a simulation, which is in its code */
 export function getTitle(code: string): string {
   const title = code.match(titlePattern)?.[1] ?? '';
   return title.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').trim();
@@ -17,7 +17,7 @@ export function setTitle(code: string, title: string): string {
   return `<title>${text}</title>${code.replace(titlePattern, '')}`;
 }
 
-/** The colours that a generated simulation can use, with the variables of the site they come from */
+/** The colours that a simulation can use, with the variables of the site they come from */
 const colorSources = {
   '--text': '--ifm-font-color-base',
   '--muted': '--site-text-muted',
@@ -45,7 +45,8 @@ p { margin: 8px 0; }
 button { min-height: 42px; padding: 6px 20px; border: 1px solid var(--primary); border-radius: 8px; background: transparent; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
 button:first-of-type { background: var(--primary); color: var(--background); }
 input[type=range] { display: block; width: 100%; height: 32px; accent-color: var(--primary); }
-select { min-height: 42px; font: inherit; }
+select { display: block; min-height: 42px; padding: 0 10px; border: 1px solid var(--muted); border-radius: 8px; background: var(--background); color: var(--text); font: inherit; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--primary); vertical-align: -3px; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 24px; margin: 12px 0; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
@@ -54,7 +55,10 @@ select { min-height: 42px; font: inherit; }
 .readouts dd { margin: 0; font-weight: 700; }
 `;
 
+// WebRTC is the only way to the network that the policy below does not close
 const script = `
+delete window.RTCPeerConnection;
+delete window.webkitRTCPeerConnection;
 const send = (message) => parent.postMessage(message, '*');
 addEventListener('error', ({message}) => send({type: 'error', error: message}));
 addEventListener('unhandledrejection', ({reason}) => send({type: 'error', error: String(reason)}));
@@ -65,7 +69,10 @@ addEventListener('message', ({data}) => {
 new ResizeObserver(() => send({type: 'height', height: document.body.offsetHeight})).observe(document.body);
 `;
 
-/** A whole page around the code of the simulation. The policy blocks everything from the network. */
+/**
+ * A whole page around the code of the simulation. The policy blocks everything from the network, and
+ * the one in docusaurus.config.ts keeps the frame from going to another page.
+ */
 export function createPage(code: string): string {
   const colors = Object.entries(getColors()).map(([name, color]) => `${name}: ${color};`);
   return `<!doctype html>

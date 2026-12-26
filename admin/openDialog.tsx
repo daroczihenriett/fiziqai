@@ -11,12 +11,17 @@ export function openDialog<Result>(
     document.body.append(element);
     const root = createRoot(element);
     const close = (result: Result | null) => {
+      if (!element.isConnected) {
+        return;
+      }
       window.removeEventListener('hashchange', cancel);
       element.close();
       root.unmount();
       element.remove();
       resolve(result);
     };
+    // The button may ask first
+    const pressCancel = () => element.querySelector<HTMLElement>('footer .cancel')?.click();
     // The back button leaves the lesson that the dialog belongs to
     const cancel = () => close(null);
     window.addEventListener('hashchange', cancel);
@@ -24,7 +29,14 @@ export function openDialog<Result>(
       // A file picker within the dialog sends the same event when it is closed without a file
       if (event.target === element) {
         event.preventDefault();
-        close(null);
+        pressCancel();
+      }
+    });
+    element.addEventListener('close', () => {
+      // The browser closes it at once if Escape is pressed again
+      if (element.isConnected) {
+        element.showModal();
+        pressCancel();
       }
     });
     // The editor has keyboard shortcuts of its own

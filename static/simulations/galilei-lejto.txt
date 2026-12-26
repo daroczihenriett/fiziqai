@@ -1,0 +1,197 @@
+<title>Galilei-lejtő csengőkkel</title>
+<style>
+  text { fill: var(--muted); font-size: 15px; text-anchor: middle; }
+  .ground, .timeline { stroke: var(--border); stroke-width: 2; }
+  .track { fill: #a4683a; }
+  .leg { fill: #7d4d28; }
+  .post, .tick { stroke: #7d4d28; stroke-width: 3; }
+  .tick { stroke-width: 1.5; }
+  .ball { fill: #6f7f88; }
+  .ball-mark { fill: #dfe6e9; }
+  .bell { fill: var(--series-2); }
+  .bell.rung { animation: swing 0.7s ease-out; }
+  /* Keeps the distances readable in front of the legs */
+  .distance { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+  .elapsed { stroke: var(--series-2); stroke-width: 3; }
+  .beat { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+  .beat.rung { fill: var(--series-2); stroke: var(--series-2); }
+  @keyframes swing { 20% { rotate: 24deg; } 45% { rotate: -16deg; } 70% { rotate: 8deg; } }
+  @media (prefers-reduced-motion: reduce) { .bell.rung { animation: none; } }
+  /* The drawing shrinks on phones, the labels should not */
+  @media (max-width: 600px) { text { font-size: 26px; } .unit { display: none; } }
+</style>
+
+<svg viewBox="0 0 800 390" role="img" aria-label="Lejtőn leguruló golyó, amely öt csengőt szólaltat meg">
+  <line class="ground" x1="40" x2="760" y1="288" y2="288" />
+  <g id="legs"></g>
+  <g id="ramp">
+    <rect class="track" x="-24" width="648" height="22" rx="2" />
+    <g id="bells"></g>
+    <g id="ball">
+      <circle class="ball" r="15" />
+      <circle class="ball-mark" cx="7.5" r="3" />
+    </g>
+  </g>
+  <text x="50" y="357">ritmus</text>
+  <line class="timeline" x1="100" x2="700" y1="352" y2="352" />
+  <line class="elapsed" id="elapsed" x1="100" x2="100" y1="352" y2="352" />
+  <g id="beats"></g>
+</svg>
+
+<div class="buttons">
+  <button id="start">Indítás</button>
+  <button id="reset">Vissza az elejére</button>
+</div>
+<dl class="readouts">
+  <div><dt>Gyorsulás</dt><dd id="acceleration"></dd></div>
+  <div><dt>Időköz</dt><dd id="interval"></dd></div>
+  <div><dt>Futási idő</dt><dd id="duration"></dd></div>
+</dl>
+<div class="controls">
+  <label>Csengők elrendezése<br>
+    <select id="layout">
+      <option value="quadratic">Négyzetes (t²)</option>
+      <option value="even">Egyenlő távolság</option>
+    </select>
+  </label>
+  <label>Lejtő hajlásszöge: <b id="angleText"></b>
+    <input id="angle" type="range" min="3" max="15" value="15">
+  </label>
+  <label><input id="sound" type="checkbox" checked> Csengőhang</label>
+</div>
+<p>Tömör golyó, amely csúszás nélkül gördül. A légellenállás elhanyagolható.</p>
+
+<script>
+  // Physics, in SI units
+  const gravity = 9.81;
+  const trackLength = 2;
+  const bellNumbers = [1, 2, 3, 4, 5];
+
+  const getBellDistance = (bell) => {
+    const ratio = bell / bellNumbers.length;
+    return trackLength * (layout.value === 'quadratic' ? ratio ** 2 : ratio);
+  };
+  // A solid ball rolling without slipping: part of the energy goes into rotation, hence the 5/7
+  const getAcceleration = () => (5 / 7) * gravity * Math.sin((angle.value * Math.PI) / 180);
+  const getTime = (distance) => Math.sqrt((2 * distance) / getAcceleration());
+
+  // Drawing: 300 units are a metre, and the end of the track stays in place
+  const metre = 300;
+  const trackEnd = {x: 700, y: 262};
+  const ground = 288;
+  const ballRadius = 15;
+
+  const get = (id) => document.getElementById(id);
+  const [layout, angle, sound, start] = ['layout', 'angle', 'sound', 'start'].map(get);
+  const format = (value, decimals) =>
+    value.toLocaleString('hu-HU', {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
+
+  let time = 0;
+  let running = false;
+  let previousFrame = 0;
+  let rungCount = 0;
+
+  /** Draws everything that only changes with the settings, and goes back to the start. */
+  function reset() {
+    time = 0;
+    running = false;
+    rungCount = 0;
+    const degrees = Number(angle.value);
+    const radians = (degrees * Math.PI) / 180;
+
+    get('ramp').setAttribute(
+      'transform',
+      `translate(${trackEnd.x} ${trackEnd.y}) rotate(${degrees}) translate(${-trackLength * metre} 0)`,
+    );
+    get('legs').innerHTML = [0.155, 1, 1.8].map((distance) => {
+      const fromEnd = (trackLength - distance) * metre;
+      const x = trackEnd.x - fromEnd * Math.cos(radians);
+      const top = trackEnd.y - fromEnd * Math.sin(radians) + 11;
+      return `<path class="leg" d="M${x - 7} ${top} H${x + 7} L${x + 11} ${ground} H${x - 11} Z" />`;
+    }).join('');
+    // The bells and the labels stay upright on the tilted track
+    get('bells').innerHTML = bellNumbers.map((bell) => {
+      const distance = getBellDistance(bell);
+      const x = distance * metre;
+      return `<line class="post" x1="${x}" x2="${x}" y1="0" y2="-58" />
+        <g transform="translate(${x} -58) rotate(${-degrees})">
+          <text y="-14">${bell}</text>
+          <g class="bell"><circle cy="21" r="3" /><path d="M-11 19 C-6 14 -8 0 0 0 C8 0 6 14 11 19 Z" /></g>
+        </g>
+        <line class="tick" x1="${x}" x2="${x}" y1="22" y2="29" />
+        <g transform="translate(${x} 30) rotate(${-degrees})">
+          <text class="distance" y="16">${format(distance, 2)}<tspan class="unit"> m</tspan></text>
+        </g>`;
+    }).join('');
+    get('beats').innerHTML = bellNumbers.map((bell) => {
+      const x = 100 + (600 * getTime(getBellDistance(bell))) / getTime(trackLength);
+      return `<circle class="beat" cx="${x}" cy="352" r="8" />`;
+    }).join('');
+
+    get('angleText').textContent = `${degrees}°`;
+    get('acceleration').textContent = `${format(getAcceleration(), 2)} m/s²`;
+    get('duration').textContent = `${format(getTime(trackLength), 2)} s`;
+    get('interval').textContent =
+      layout.value === 'quadratic' ? `${format(getTime(getBellDistance(1)), 2)} s` : 'változó';
+    draw();
+  }
+
+  /** Draws the state at `time`, and rings the bells that the ball has just reached. */
+  function draw() {
+    const distance = Math.min((getAcceleration() / 2) * time ** 2, trackLength);
+    const roll = ((distance * metre) / ballRadius) * (180 / Math.PI);
+    get('ball').setAttribute('transform', `translate(${distance * metre} ${-ballRadius}) rotate(${roll})`);
+    get('elapsed').setAttribute('x2', 100 + (600 * time) / getTime(trackLength));
+
+    const reached = bellNumbers.filter((bell) => time >= getTime(getBellDistance(bell))).length;
+    for (const group of ['.bell', '.beat']) {
+      document.querySelectorAll(group).forEach((item, index) => item.classList.toggle('rung', index < reached));
+    }
+    if (reached > rungCount && sound.checked) ring();
+    rungCount = reached;
+    start.textContent = running ? 'Szünet' : 'Indítás';
+  }
+
+  function step(now) {
+    if (!running) return;
+    time = Math.min(time + (now - previousFrame) / 1000, getTime(trackLength));
+    previousFrame = now;
+    if (time >= getTime(trackLength)) running = false;
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  // Browsers only allow sound after a click
+  let audio;
+  /** A bell is a few inharmonic overtones that fade out, the higher ones faster. */
+  function ring() {
+    const overtones = [
+      {frequency: 1320, volume: 0.2, length: 0.9},
+      {frequency: 3640, volume: 0.1, length: 0.4},
+      {frequency: 7130, volume: 0.05, length: 0.2},
+    ];
+    for (const {frequency, volume, length} of overtones) {
+      const oscillator = new OscillatorNode(audio, {frequency});
+      const gain = new GainNode(audio, {gain: volume});
+      gain.gain.setValueAtTime(volume, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + length);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + length);
+    }
+  }
+
+  start.onclick = () => {
+    audio ??= new AudioContext();
+    audio.resume();
+    if (time >= getTime(trackLength)) reset();
+    running = !running;
+    previousFrame = performance.now();
+    draw();
+    requestAnimationFrame(step);
+  };
+  get('reset').onclick = reset;
+  layout.onchange = reset;
+  angle.oninput = reset;
+  reset();
+</script>

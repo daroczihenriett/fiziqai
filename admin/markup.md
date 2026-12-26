@@ -75,6 +75,6 @@ A table with plain numbers. The first column is the horizontal axis, the other c
 
 ## Other parts
 
-- Simulation: `::simulation[galileo-ramp]`, with a name from `src/simulations/titles.ts`, or with a file such as `::simulation[/simulations/rezgo-rugo.txt]`. Only the editor can make such a file, so never invent one.
+- Simulation: `::simulation[/simulations/galilei-lejto.txt]`. The file is in `static/simulations`. Only use one that exists.
 - Image with a caption: `![Description](/images/file.jpg)`, and on the next line `*Caption*`. The files are in `static/images`.
 - Video or PhET simulation: a YouTube or phet.colorado.edu link alone in a paragraph becomes a player: `[Title](https://www.youtube.com/watch?v=…)`.

@@ -11,7 +11,7 @@ A lejtőn leguruló golyó egyre gyorsabban halad. De van-e ebben a gyorsulásba
 
 A lejtő mentén öt csengő áll, és a leguruló golyó mindegyiket megszólaltatja. Indítsd el, és figyeld a ritmust!
 
-::simulation[galileo-ramp]
+::simulation[/simulations/galilei-lejto.txt]
 
 :::experiment[Mit hallasz?]
 1. Indítsd el a golyót a **négyzetes** elrendezéssel! Milyen ritmusban szólnak a csengők?

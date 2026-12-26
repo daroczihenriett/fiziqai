@@ -22,6 +22,17 @@ const config: Config = {
   url: siteOrigin,
   baseUrl: basePath,
 
+  headTags: [
+    {
+      tagName: 'meta',
+      attributes: {
+        // The players of src/markdown/embeds.ts. Simulations cannot open any page in their frame.
+        'http-equiv': 'Content-Security-Policy',
+        content: 'frame-src https://www.youtube-nocookie.com https://phet.colorado.edu',
+      },
+    },
+  ],
+
   future: {v4: true},
   i18n: {defaultLocale: 'hu', locales: ['hu']},
 

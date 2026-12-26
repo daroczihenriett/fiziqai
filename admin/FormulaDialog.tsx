@@ -193,7 +193,7 @@ function FormulaDialog({formula, onClose}: FormulaDialogProps) {
       </details>
 
       <footer className="buttons">
-        <button type="button" className="button" onClick={() => onClose(null)}>
+        <button type="button" className="button cancel" onClick={() => onClose(null)}>
           Mégse
         </button>
         <button type="submit" className="button primary" disabled={!isComplete}>
