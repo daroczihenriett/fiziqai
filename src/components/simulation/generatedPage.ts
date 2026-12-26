@@ -4,6 +4,19 @@ export type PageMessage =
   | {type: 'error'; error: string}
   | {type: 'touch'};
 
+const titlePattern = /<title>(.*?)<\/title>/s;
+
+/** The name of a generated simulation, which is in its code */
+export function getTitle(code: string): string {
+  const title = code.match(titlePattern)?.[1] ?? '';
+  return title.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').trim();
+}
+
+export function setTitle(code: string, title: string): string {
+  const text = title.trim().replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+  return `<title>${text}</title>${code.replace(titlePattern, '')}`;
+}
+
 /** The colours that a generated simulation can use, with the variables of the site they come from */
 const colorSources = {
   '--text': '--ifm-font-color-base',

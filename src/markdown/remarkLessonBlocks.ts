@@ -237,9 +237,12 @@ function transformLeaf(node: LeafDirective, file: VFile) {
   node.children = [];
 }
 
-/** A simulation of the site, or the file of one that was made in the editor, maybe not saved yet */
+/**
+ * A simulation of the site, or the file of one that was made in the editor, maybe not saved yet.
+ * The first one was saved among the images.
+ */
 function isSimulation(name: string): boolean {
-  return Object.hasOwn(simulationTitles, name) || /^(\/images\/\S+\.txt|blob:\S+)$/.test(name);
+  return Object.hasOwn(simulationTitles, name) || /^(\/(simulations|images)\/\S+\.txt|blob:\S+)$/.test(name);
 }
 
 function checkFormula(node: InlineMath | Math, file: VFile) {

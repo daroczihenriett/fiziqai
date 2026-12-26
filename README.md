@@ -22,10 +22,11 @@ To try the editor on this computer, without GitHub, open <http://localhost:3000/
 | Place              | Content                                                                         |
 | ------------------ | ------------------------------------------------------------------------------- |
 | `lessons/`         | The lessons and the home page. The editor writes these files.                   |
-| `static/images/`   | Images of the lessons, and the simulations made in the editor (`.txt`)          |
+| `static/images/`   | Images of the lessons                                                           |
+| `static/simulations/` | The simulations made with AI in the editor                                   |
 | `topics.ts`        | Topics of the menu, in order                                                    |
 | `settings.ts`      | Addresses of the site, the repository and the Worker                            |
-| `src/simulations/` | The simulations, each in its own folder                                         |
+| `src/simulations/` | The simulations written by hand, each in its own folder                         |
 | `src/components/`  | Boxes, questions, chart, and the common parts of the simulations                |
 | `src/markdown/`    | Turns the markup of the lessons into components                                 |
 | `src/preview/`     | The live preview, which is a page of the site shown within the editor           |
@@ -34,7 +35,7 @@ To try the editor on this computer, without GitHub, open <http://localhost:3000/
 
 Unsaved text is stored in the browser within about a second, and in the cloud a few seconds later (`admin/draftSync.ts`). It is removed when the lesson is saved, which is a commit to the `main` branch. If a lesson was changed on two devices at once, or saved on one while it had unsaved text on the other, the second version is kept as a new, hidden lesson. The editor works in one tab at a time.
 
-There are two kinds of simulations. Those in `src/simulations/` are components of the site. The author can also have one made with AI in the editor: its code is saved as a text file, and `src/components/simulation/GeneratedSimulation.tsx` runs it in a sandboxed frame, without access to the network or to the login of the author.
+There are two kinds of simulations. Those in `src/simulations/` are components of the site. The author can also have one made with AI in the editor: its code is saved as a text file in `static/simulations/`, and `src/components/simulation/GeneratedSimulation.tsx` runs it in a sandboxed frame, without access to the network or to the login of the author.
 
 The markup of the lessons is described in [admin/markup.md](admin/markup.md), which is also part of the AI instructions.
 

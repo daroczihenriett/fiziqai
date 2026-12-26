@@ -3,7 +3,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 
 import type {PreviewMessage} from '../../preview/messages';
 import Problem from '../Problem';
-import {createPage, getColors, type PageMessage} from './generatedPage';
+import {createPage, getColors, getTitle, type PageMessage} from './generatedPage';
 import styles from './SimulationFrame.module.css';
 
 /** The largest height that a simulation can ask for */
@@ -59,7 +59,7 @@ export default function GeneratedSimulation({file}: {file: string}) {
   if (failed) {
     return <Problem text="Ezt a szimulációt most nem sikerült betölteni." />;
   }
-  const title = code?.match(/<title>(.*?)<\/title>/)?.[1] ?? 'Szimuláció';
+  const title = getTitle(code ?? '') || 'Szimuláció';
   return (
     <section className={styles.frame}>
       <header className={styles.header}>

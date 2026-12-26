@@ -206,6 +206,8 @@ function registerSimulation() {
         name: 'name',
         label: 'Szimuláció',
         widget: 'simulation',
+        media_folder: '/static/simulations',
+        public_folder: '/simulations',
       },
     ],
     pattern: /^::simulation\[(?<name>.*?)\]$/m,
