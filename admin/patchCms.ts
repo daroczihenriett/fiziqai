@@ -56,9 +56,9 @@ const patches = [
     to: 'return globalThis.arrangeGroups(u)},CZ=yZ(`groups`)',
   },
   {
-    purpose: 'Shows the number of notes in the list, see fixList() in editorFixes.ts',
+    purpose: 'Shows the columns counted from the text in the list, see fixList() in editorFixes.ts',
     from: 'if(ua(a))return{type:`text`,value:Ta(e,t,{useTemplate:!0,template:a,useIndexFileLabel:!1})};',
-    to: 'if(a===`{{body}}`)return{type:`text`,value:globalThis.countNotes(t)};if(ua(a))return{type:`text`,value:Ta(e,t,{useTemplate:!0,template:a,useIndexFileLabel:!1})};',
+    to: 'if(a in globalThis.countedColumns)return{type:`text`,value:globalThis.countedColumns[a](t)};if(ua(a))return{type:`text`,value:Ta(e,t,{useTemplate:!0,template:a,useIndexFileLabel:!1})};',
   },
   {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',

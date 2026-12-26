@@ -134,8 +134,9 @@ export const config: CmsConfig = {
         'topic',
         // The list can also be grouped by topic, and the CMS remembers that
         'status',
-        // Shows the number of notes in the text, see fixList() in editorFixes.ts
-        {field: '{{body}}', label: 'Megjegyzések'},
+        // Counted from the text, see fixList() in editorFixes.ts
+        {field: '{{body | length}}', label: '📏'},
+        {field: '{{body | notes}}', label: '📝'},
         {field: 'commit_author', label: 'Mentette'},
         {field: 'commit_date', label: 'Mikor'},
       ],

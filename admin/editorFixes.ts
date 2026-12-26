@@ -1,7 +1,7 @@
 // Small corrections to how the CMS behaves. They depend on its inner structure, so check them after
 // an update of @sveltia/cms.
 
-import {countNotes} from '../src/markdown/notes';
+import {countNotes, removeNotes} from '../src/markdown/notes';
 import {statuses} from '../statuses';
 import {topics} from '../topics';
 import type {Entry} from './draftSync';
@@ -12,8 +12,8 @@ type Group = {name: string; entries: Entry[]};
 declare global {
   /** The CMS would sort the groups of lessons alphabetically, and show the values of the statuses */
   var arrangeGroups: (groups: Group[]) => Group[];
-  /** The number of notes in a lesson, for the list */
-  var countNotes: (entry: Entry) => string;
+  /** The columns of the list that are counted from the text of a lesson, see config.ts */
+  var countedColumns: Record<string, (entry: Entry) => string>;
 }
 
 export function fixEditor() {
@@ -40,8 +40,13 @@ function fixList() {
     const unknown = groups.filter(({name}) => !names.some(({value}) => value === name));
     return [...unknown, ...known];
   };
-  globalThis.countNotes = ({locales}) =>
-    String(countNotes(locales._default.content.body ?? '') || '');
+  const getBody = ({locales}: Entry): string => locales._default.content.body ?? '';
+  // Zero is not shown
+  globalThis.countedColumns = {
+    '{{body | length}}': (entry) =>
+      (removeNotes(getBody(entry)).trim().length || '').toLocaleString('hu'),
+    '{{body | notes}}': (entry) => String(countNotes(getBody(entry)) || ''),
+  };
 }
 
 /** The formula button of the toolbar is a menu with a single item: open that at once. */

@@ -50,7 +50,7 @@ A megjegyzés sárga cetli a tételben, pont azon a helyen, amiről szól. Az ol
 - **Válasz:** írj a másik szövege alá, ugyanabba a megjegyzésbe.
 - **Kész:** ha elintézted, töröld a bal oldalon, a megjegyzés jobb felső sarkában lévő × gombbal.
 
-Számítógépen a listában az is látszik, melyik tételben hány megjegyzés van.
+Számítógépen a lista 📝 oszlopában az is látszik, melyik tételben hány megjegyzés van, a 📏 oszlopban pedig az, hogy nagyjából hány karakter hosszú a tétel.
 
 A megjegyzések és a félkész tételek a GitHubon nyilvánosan olvashatók, ezért személyes dolgot ne írj beléjük.
 
