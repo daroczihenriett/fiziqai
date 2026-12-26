@@ -3,8 +3,8 @@ export const topics = [
   'Mechanika',
   'Hőtan',
   'Elektromosságtan',
-  'Rezgések és hullámok',
   'Fénytan',
+  'Rezgések és hullámok',
   'Atom- és magfizika',
   'Csillagászat',
 ];

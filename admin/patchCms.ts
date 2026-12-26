@@ -51,6 +51,11 @@ const patches = [
     to: 's=R(()=>!0),c=R(()=>n.current?.originalEntry)',
   },
   {
+    purpose: 'Lists the topics in the order of topics.ts, see sortTopics() in editorFixes.ts',
+    from: 'return i?.order===`descending`&&da(s,i.key)===l&&u.reverse(),u},CZ=yZ(`groups`)',
+    to: 'return u.sort(globalThis.compareTopics)},CZ=yZ(`groups`)',
+  },
+  {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',
     from: 'rs=(e,t)=>{let n={...oo},r=new Set;',
     to: 'rs=(e,t)=>{let n={},r=new Set;',

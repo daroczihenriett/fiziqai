@@ -1,14 +1,26 @@
 // Small corrections to how the CMS behaves. They depend on its inner structure, so check them after
 // an update of @sveltia/cms.
 
+import {topics} from '../topics';
 import {closePreviewButton, currentPart, getEditor, revealInEditor} from './editorPane';
 
+declare global {
+  /** The CMS sorts the groups of the list of lessons with this, instead of alphabetically */
+  var compareTopics: (a: {name: string}, b: {name: string}) => number;
+}
+
 export function fixEditor() {
+  sortTopics();
   openFormulaWithOneClick();
   confirmRemoval();
   returnToCurrentPart();
   reactivateToolbars();
   fixHistory();
+}
+
+/** The list of lessons follows the menu of the site. */
+function sortTopics() {
+  globalThis.compareTopics = (a, b) => topics.indexOf(a.name) - topics.indexOf(b.name);
 }
 
 /** The formula button of the toolbar is a menu with a single item: open that at once. */
