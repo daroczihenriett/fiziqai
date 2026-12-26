@@ -7,8 +7,10 @@ status: in-progress
 
 Ezt a tételt bátran elronthatod: arra való, hogy kipróbáld a szerkesztőt. Az oldalon nem jelenik meg.
 
+Számítógépen a bal oldalon írsz, a jobb oldalon az előnézetet látod. Telefonon a szem ikonnal válthatsz a kettő között.
+
 :::note
-Ez egy megjegyzés, csak a szerkesztőben látszik. Írj alá egy választ, aztán töröld a jobb felső sarkában lévő × gombbal!
+Ez egy megjegyzés, csak a szerkesztőben látszik. Írj alá egy választ a bal oldalon, aztán töröld a megjegyzést a jobb felső sarkában lévő × gombbal!
 :::
 
 ## 1. Írj bele!
@@ -23,7 +25,7 @@ $$s = a \cdot t^2$$
 
 ## 3. Alakítsd át a grafikont!
 
-Ez a test egyenletesen mozog. Írd át a számokat úgy, hogy a harmadik másodpercben megálljon!
+Ez a test egyenletesen mozog. Írd át a számokat úgy, hogy 3 másodperc után megálljon!
 
 :::chart[Út-idő grafikon]
 | t (s) | s (m) |
@@ -51,7 +53,7 @@ A newton jele N.
 
 ## 5. Kérj segítséget az AI-tól!
 
-Vidd az egeret az előnézetben erre a bekezdésre, nyomd meg a **✨ AI** gombot, és kérd meg, hogy fogalmazza meg viccesebben.
+Vidd az egeret az előnézetben erre a bekezdésre (telefonon koppints rá), nyomd meg a **✨ AI** gombot, és kérd meg, hogy fogalmazza meg viccesebben.
 
 ## 6. Szúrj be valami újat!
 

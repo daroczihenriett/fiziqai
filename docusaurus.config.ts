@@ -9,14 +9,15 @@ import rehypeDecimalComma from './src/markdown/rehypeDecimalComma';
 import remarkLessonBlocks from './src/markdown/remarkLessonBlocks';
 import {generateSidebar} from './src/sidebar';
 
-/** The pages that are not lessons, by their name in admin/config.ts */
-const pages: Record<string, string> = {'index.md': 'home', 'utmutato.md': 'guide'};
+/** Where the pages that are not lessons are in the editor, see admin/config.ts */
+const pages: Record<string, string> = {
+  'index.md': '_singletons/entries/home',
+  'utmutato.md': '_singletons/entries/guide',
+};
 
 /** Opens the lesson in the editor. `pathname://` makes it an ordinary link, outside of Docusaurus. */
 function getEditUrl(docPath: string) {
-  const entry = pages[docPath]
-    ? `_singletons/entries/${pages[docPath]}`
-    : `lessons/entries/${docPath.replace('.md', '')}`;
+  const entry = pages[docPath] ?? `lessons/entries/${docPath.replace('.md', '')}`;
   return `pathname://${basePath}admin/index.html#/collections/${entry}`;
 }
 

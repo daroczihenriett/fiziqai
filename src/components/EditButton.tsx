@@ -9,7 +9,7 @@ export default function EditButton() {
   useEffect(() => setIsEditor(localStorage.getItem('sveltia-cms.user') !== null), []);
 
   return isEditor && metadata.editUrl ? (
-    <Link className="button button--primary button--sm" to={metadata.editUrl} target="_self">
+    <Link className="button button--primary button--sm" to={metadata.editUrl} target="_top">
       Szerkesztés
     </Link>
   ) : null;

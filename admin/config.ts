@@ -37,6 +37,8 @@ const lessonBody: Field = {
   name: 'body',
   label: 'Tartalom',
   widget: 'richtext',
+  // A blank lesson can be saved with another status, but not published, see start.ts
+  required: false,
   buttons: ['bold', 'italic', 'link', 'heading-two', 'heading-three', 'bulleted-list', 'numbered-list'],
   editor_components: ['formula', 'table', ...blocks],
 };
@@ -174,6 +176,7 @@ export const config: CmsConfig = {
       ],
     },
     {
+      // Not in the menu, see editor.css: that opens the finished guide, which has a link to edit it
       name: 'guide',
       label: 'Útmutató',
       icon: 'help',

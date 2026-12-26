@@ -64,6 +64,11 @@
   font-family: inherit;
 }
 
+/* Only the guide of the authors is unlisted, and they do not need a warning about that */
+.theme-unlisted-banner {
+  display: none;
+}
+
 .navbar {
   border-bottom: 1px solid var(--site-border);
 }

@@ -1,7 +1,4 @@
 {
-  "theme.common.editThisPage": {
-    "message": "Szerkesztés"
-  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "automatikus mód"
   }

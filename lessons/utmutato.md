@@ -28,8 +28,8 @@ Minden tételnek van egy **állapota**. A szerkesztőben a tételek listája esz
 *Bal oldalon írsz, jobb oldalon azt látod, ami az oldalon lesz.*
 
 - **Szöveg:** kattints bele a bal oldali szövegbe, és írj.
-- **Új rész:** vidd az egeret az előnézetben egy rész fölé (telefonon koppints rá), és nyomd meg alatta a **+** gombot. Innen szúrhatsz be tételt, feladatot, kérdést, grafikont, képet vagy videót.
-- **Képlet:** a szöveg fölötti **fx** gombbal, vagy ha beírsz egy dollárjelet. Fotóból is készül, az **AI** segítségével.
+- **Új rész:** vidd az egeret az előnézetben egy rész fölé (telefonon koppints rá), és nyomd meg alatta a **+** gombot. Innen szúrhatsz be kiemelt törvényt (a menüben **Tétel**), feladatot, kérdést, grafikont, képet vagy videót. Üres tételnél a menü magától ott van.
+- **Képlet:** a szöveg fölötti **fx** gombbal. Fotóból is készül, az **AI** segítségével.
 - **Módosítás:** az előnézetben a **Szerkesztés** gomb odaugrik, ahol az adott részt átírhatod.
 - **Az első bekezdés** a kezdőlapon is megjelenik, ezért egy-két mondat legyen, képlet és kép nélkül.
 
@@ -37,10 +37,10 @@ Tankönyvből ne tölts fel képet vagy szöveget, mert az oldal nyilvános. Ké
 
 ## Mentés
 
-- **✓ Felhőbe mentve** (felül, középen): amit írtál, biztonságban van, de csak te látod. Ez magától történik. Ugyanazzal a fiókkal másik gépen vagy telefonon is folytathatod.
+- **✓ Felhőbe mentve** (felül): amit írtál, biztonságban van, de csak te látod. Ez magától történik. Ugyanazzal a fiókkal másik gépen vagy telefonon is folytathatod.
 - **Mentés** gomb: innentől a másik is látja. Ha a tétel közzétett, egy-két perc múlva az oldalon is megjelenik.
 
-A már **közzétett** tételnél tehát minden mentés azonnal nyilvános lesz.
+A már **közzétett** tételnél tehát minden mentés kikerül a nyilvános oldalra.
 
 ## Megjegyzések
 
@@ -48,17 +48,17 @@ A megjegyzés sárga cetli a tételben, pont azon a helyen, amiről szól. Az ol
 
 - **Írás:** a **+** gombbal válaszd a **Megjegyzés** részt. Ha az egész tételről szól, a cím alatti **+** gombbal tedd a legelejére.
 - **Válasz:** írj a másik szövege alá, ugyanabba a megjegyzésbe.
-- **Kész:** ha elintézted, töröld a jobb felső sarkában lévő × gombbal.
+- **Kész:** ha elintézted, töröld a bal oldalon, a megjegyzés jobb felső sarkában lévő × gombbal.
 
-A listában látszik, melyik tételben hány megjegyzés van.
+Számítógépen a listában az is látszik, melyik tételben hány megjegyzés van.
 
 A megjegyzések és a félkész tételek a GitHubon nyilvánosan olvashatók, ezért személyes dolgot ne írj beléjük.
 
 ## AI és szimulációk
 
-- **✨ AI** gomb egy részen: átfogalmazza, lerövidíti vagy kijavítja, amit kérsz.
+- **✨ AI** gomb egy részen: átfogalmazza, lerövidíti vagy kijavítja azt a részt, ahogy kéred.
 - **✨ Írja meg az AI** a **+** menüben: új részt ír, például „kidolgozott feladat egy fékező autóról”.
-- **Szimuláció** a **+** menüben: válassz egy készet, vagy a **✨ Új készítése** gombbal írd le, mit mutasson. Ha nem jó elsőre, kérj rajta módosítást: „legyen lassabb”, „mutassa a sebességet is”.
+- **Szimuláció** a **+** menüben: válassz egy készet, vagy a **✨ Új készítése** gombbal írd le, mit mutasson. Ha elsőre nem jó, a **✨ Módosítás, átnevezés** gombbal kérhetsz változtatást: „legyen lassabb”, „mutassa a sebességet is”.
 
 :::theorem[Az AI is tévedhet]
 Amit az AI ír, azt mindig ellenőrizd, mielőtt átnézésre küldöd! Számold újra a feladatokat, nézd meg a mértékegységeket, és próbáld ki a szimulációt szélsőséges értékekkel is.
@@ -72,7 +72,7 @@ Semmi baj. Nyisd meg újra ugyanazt a tételt, és ott folytathatod, ahol abbaha
 
 ### …rosszat mentettem el?
 
-A jobb oldali sávban az óra ikon az **Előzmények**. Ott minden korábbi mentést megtalálsz, és vissza is állíthatod bármelyiket. Utána kattints a **Mentés** gombra.
+A jobb oldali sávban az óra ikon az **Előzmények** (telefonon a jobb felső ⋮ menüben van). Ott minden korábbi mentést megtalálsz, és vissza is állíthatod bármelyiket. Utána nézd meg, jó-e az **Állapot**, és kattints a **Mentés** gombra.
 
 ### …megjelent egy „(másik eszközről)” vagy „(nem mentett változat)” nevű tétel?
 
@@ -80,11 +80,11 @@ Két változat készült egyszerre, és a szerkesztő mindkettőt megőrizte. M�
 
 ### …azt írja, hogy a bejegyzést valaki más módosította?
 
-Amíg írtad, a másik is elmentett valamit ugyanebben a tételben. Ne válaszd a **Mentés mindenképp** gombot, mert azzal eltűnik az oldalról, amit ő írt! Beszéljétek meg, melyik változat maradjon.
+Amíg írtad, a másik is elmentett valamit ugyanebben a tételben. Ne válaszd a **Mentés mindenképp** gombot, mert azzal eltűnik a tételből, amit ő írt! Kattints a **Mégse** gombra, és beszéljétek meg, melyik változat maradjon.
 
 ### …nem enged menteni?
 
-A hibás mező alatt ott van, mi a gond, például egy hiányzó helyes válasz vagy egy hibás képlet. Javítsd ki, és mentsd el újra.
+Pirossal ott van a mező neve alatt, mi a gond. A szöveg hibáit, például egy hiányzó helyes választ vagy egy hibás képletet, a tétel elején, a **Tartalom** felirat alatt találod. Javítsd ki, és mentsd el újra.
 
 ### …telefonról dolgoznék?
 

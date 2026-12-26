@@ -24,14 +24,14 @@ CMS.registerFieldType('simulation', SimulationField);
 CMS.registerPreviewTemplate('lessons', LessonPreview);
 CMS.registerPreviewTemplate('home', LessonPreview);
 CMS.registerPreviewTemplate('guide', LessonPreview);
-CMS.registerCustomPage({id: 'guide', label: 'Útmutató', icon: 'help', url: guidePath, newTab: true});
+CMS.registerCustomPage({id: 'guide', label: 'Útmutató', icon: 'help', url: guidePath});
 connectPreview();
 fixEditor();
 startDraftSync();
 describeCommits();
 
 CMS.registerValidator({
-  validate: ({collection, data}) => {
+  validate: ({data}) => {
     const {tree, problems} = parseLesson(String(data.body ?? ''));
     const first = tree.children.find(
       (part) => !(part.type === 'containerDirective' && part.name === 'note'),
@@ -39,7 +39,7 @@ CMS.registerValidator({
     const isPlainText =
       first?.type === 'paragraph' &&
       !first.children.some(({type}) => type === 'inlineMath' || type === 'image');
-    if (collection === 'lessons' && !isPlainText) {
+    if (data.status === 'published' && !isPlainText) {
       problems.push(
         'Az első bekezdés a kezdőlapon is megjelenik: egy-két mondat legyen, képlet és kép nélkül.',
       );

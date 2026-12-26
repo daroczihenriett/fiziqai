@@ -79,6 +79,11 @@ body:not(:has(.content-editor)) .draft-status {
   display: none;
 }
 
+/* The help button opens the finished guide, so its file does not have to be in the menu */
+.sui.treeitem[role='treeitem'][data-label='Útmutató'] {
+  display: none;
+}
+
 /* Formulas in the text */
 [data-component-name='x-formula'] {
   cursor: pointer;
