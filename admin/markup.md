@@ -43,6 +43,8 @@ Egy villamos álló helyzetből indulva 8 s alatt gyorsul fel 36 km/h sebességr
 :::
 ```
 
+`:::note` is a note of the authors to each other, without a title, which is not published. Never write, change or remove one unless you are asked to.
+
 ## Question
 
 The answers are a task list, and exactly one of them, the correct one, is marked with `[x]`. The text after the list is the explanation, which is only shown after the correct answer. Only one answer may be defensible, and the wrong ones should be typical mistakes.

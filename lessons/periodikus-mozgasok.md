@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: Periodikus mozgások
 topic: Mechanika
-draft: true
+status: in-progress
 ---
 
 Egyenletes körmozgás, matematikai inga, harmonikus rezgőmozgás.

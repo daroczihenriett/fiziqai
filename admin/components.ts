@@ -16,6 +16,7 @@ export function registerComponents() {
   registerBox('exercise', 'Feladat', 'edit_note');
   registerBox('solution', 'Megoldás', 'checklist');
   registerBox('extra', 'Kiegészítés', 'add_notes');
+  registerNote();
   registerQuestion();
   registerChart();
   registerSimulation();
@@ -99,6 +100,26 @@ function registerBox(id: string, label: string, icon: string) {
     fromBlock: ({groups: {title = '', content} = {}}) => ({title: unescapeTitle(title), content}),
     toBlock: ({title, content}) =>
       `:::${id}${title ? `[${escapeTitle(title)}]` : ''}\n${content ?? ''}\n:::`,
+  });
+}
+
+/** A note of the authors to each other, which is not published */
+function registerNote() {
+  CMS.registerEditorComponent({
+    id: 'note',
+    label: 'Megjegyzés',
+    icon: 'sticky_note_2',
+    summary: '{{content}}',
+    fields: [
+      {
+        name: 'content',
+        label: 'Szöveg',
+        hint: 'Csak itt látszik, az oldalon nem. Ha elintéztétek, töröld!',
+        ...blockText,
+      },
+    ],
+    pattern: new RegExp(String.raw`^:::note\n(?<content>${untilEnd})\n?:::$`, 'm'),
+    toBlock: ({content}) => `:::note\n${content ?? ''}\n:::`,
   });
 }
 

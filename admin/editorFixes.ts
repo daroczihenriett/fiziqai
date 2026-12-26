@@ -1,16 +1,23 @@
 // Small corrections to how the CMS behaves. They depend on its inner structure, so check them after
 // an update of @sveltia/cms.
 
+import {countNotes} from '../src/markdown/notes';
+import {statuses} from '../statuses';
 import {topics} from '../topics';
+import type {Entry} from './draftSync';
 import {closePreviewButton, currentPart, getEditor, revealInEditor} from './editorPane';
 
+type Group = {name: string; entries: Entry[]};
+
 declare global {
-  /** The CMS sorts the groups of the list of lessons with this, instead of alphabetically */
-  var compareTopics: (a: {name: string}, b: {name: string}) => number;
+  /** The CMS would sort the groups of lessons alphabetically, and show the values of the statuses */
+  var arrangeGroups: (groups: Group[]) => Group[];
+  /** The number of notes in a lesson, for the list */
+  var countNotes: (entry: Entry) => string;
 }
 
 export function fixEditor() {
-  sortTopics();
+  fixList();
   openFormulaWithOneClick();
   confirmRemoval();
   returnToCurrentPart();
@@ -18,9 +25,23 @@ export function fixEditor() {
   fixHistory();
 }
 
-/** The list of lessons follows the menu of the site. */
-function sortTopics() {
-  globalThis.compareTopics = (a, b) => topics.indexOf(a.name) - topics.indexOf(b.name);
+function fixList() {
+  const [todo, inProgress, review, published] = statuses;
+  // What waits for somebody comes first
+  const names = [
+    ...topics.map((topic) => ({value: topic, label: topic})),
+    ...[review, inProgress, todo, published],
+  ];
+  globalThis.arrangeGroups = (groups) => {
+    const known = names.flatMap(({value, label}) =>
+      groups.filter(({name}) => name === value).map((group) => ({...group, name: label})),
+    );
+    // Lessons with a missing or mistyped value must not disappear from the list
+    const unknown = groups.filter(({name}) => !names.some(({value}) => value === name));
+    return [...unknown, ...known];
+  };
+  globalThis.countNotes = ({locales}) =>
+    String(countNotes(locales._default.content.body ?? '') || '');
 }
 
 /** The formula button of the toolbar is a menu with a single item: open that at once. */

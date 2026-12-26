@@ -9,9 +9,9 @@ Object.assign(texts, {
   draft_backup_restored: 'Ott folytathatod, ahol abbahagytad.',
   local_draft: {
     ...texts.local_draft,
-    unsaved_drafts: 'Folyamatban lévő munkáid',
+    unsaved_drafts: 'Nem mentett munkáid',
     saved_entries: 'Mentett tételek',
-    not_saved: 'Folyamatban',
+    not_saved: 'Nem mentett',
     last_edited: 'Utolsó szerkesztés: {$datetime}. Bármelyik eszközödön folytathatod.',
   },
   responsive_design_mode: 'Telefonos nézet',

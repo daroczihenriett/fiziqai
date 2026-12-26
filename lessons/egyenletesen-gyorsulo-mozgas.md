@@ -1,8 +1,8 @@
 ---
-title: Egyenletesen gyorsuló mozgás
-topic: Mechanika
 sidebar_position: 1
-draft: false
+title: Egyenletesen gyorsuló mozgás (demo)
+topic: Mechanika
+status: published
 ---
 
 A lejtőn leguruló golyó egyre gyorsabban halad. De van-e ebben a gyorsulásban szabály? Van, és nemcsak kiszámolni lehet, hanem **meghallani** is.

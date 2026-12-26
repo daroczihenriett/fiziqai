@@ -148,3 +148,13 @@
   width: 1px;
   background: var(--site-border);
 }
+
+/* A note of the authors, only in the preview */
+.note {
+  border: 1px dashed #c79a18;
+  background: #fff6d6;
+}
+
+[data-theme='dark'] .note {
+  background: #3a3216;
+}

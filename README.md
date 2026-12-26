@@ -25,6 +25,7 @@ To try the editor on this computer, without GitHub, open <http://localhost:3000/
 | `static/images/`   | Images of the lessons                                                           |
 | `static/simulations/` | The simulations, one file each                                               |
 | `topics.ts`        | Topics of the menu, in order                                                    |
+| `statuses.ts`      | Statuses of the lessons, from not started to published                          |
 | `settings.ts`      | Addresses of the site, the repository and the Worker                            |
 | `src/components/`  | Boxes, questions, chart, and the frame of the simulations                       |
 | `src/markdown/`    | Turns the markup of the lessons into components                                 |

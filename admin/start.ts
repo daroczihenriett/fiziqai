@@ -31,7 +31,9 @@ describeCommits();
 CMS.registerValidator({
   validate: ({collection, data}) => {
     const {tree, problems} = parseLesson(String(data.body ?? ''));
-    const [first] = tree.children;
+    const first = tree.children.find(
+      (part) => !(part.type === 'containerDirective' && part.name === 'note'),
+    );
     const isPlainText =
       first?.type === 'paragraph' &&
       !first.children.some(({type}) => type === 'inlineMath' || type === 'image');

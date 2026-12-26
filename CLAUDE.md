@@ -5,7 +5,7 @@ Hungarian physics lessons for a secondary school student, built with Docusaurus.
 ## Rules
 
 - All visible text is Hungarian. Code, comments, file names and markup are English.
-- Lessons (`lessons/*.md`) are plain Markdown with the blocks described in `admin/markup.md`: no HTML, JSX or imports. Always write `draft: false` or `draft: true` in the front matter: the editor treats a lesson without it as a draft, and would unpublish it when it is saved.
+- Lessons (`lessons/*.md`) are plain Markdown with the blocks described in `admin/markup.md`: no HTML, JSX or imports. Every lesson has a `topic` and a `status` (see `statuses.ts`) in the front matter, and only `status: published` is on the site. `:::note` blocks are notes of the authors: `docusaurus.config.ts` removes them, so they must never get onto the site.
 - When adding or changing a block, update all of these together: `admin/markup.md` (also the AI instructions), `src/markdown/remarkLessonBlocks.ts`, `src/theme/MDXComponents.tsx`, `admin/components.ts` (the form in the editor), and `src/preview/templates.ts` (the insert menu).
 - The preview must stay identical to the published page: both use the plugins in `src/markdown/`, and any other Markdown plugin has to be added to both `docusaurus.config.ts` and `src/markdown/parseLesson.ts`.
 - A mistake in a lesson must never stop the build, because the author does not see the build log. Report it with `file.message()`, so that the editor refuses to save it.

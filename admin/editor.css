@@ -13,6 +13,10 @@
   --block-color: light-dark(#faf3e3, #302818);
 }
 
+[data-component-name='x-note'] {
+  --block-color: light-dark(#fff6d6, #3a3216);
+}
+
 .component.block[data-component-name^='x-'] {
   /* Unlike hidden, it lets the toolbar of the text stick to the top */
   overflow: clip;
@@ -68,6 +72,11 @@
   color: var(--sui-color-text-secondary);
   font: 14px / 56px 'Source Sans 3', system-ui, sans-serif;
   white-space: nowrap;
+}
+
+/* The search box is there in the list of lessons */
+body:not(:has(.content-editor)) .draft-status {
+  display: none;
 }
 
 /* Formulas in the text */

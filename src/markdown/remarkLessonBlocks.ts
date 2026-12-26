@@ -19,7 +19,7 @@ import type {ChartData} from '../components/Chart';
 import {canTypeset} from './canTypeset';
 import {getEmbed} from './embeds';
 
-export const boxTypes = ['theorem', 'example', 'experiment', 'extra', 'exercise', 'solution'];
+export const boxTypes = ['theorem', 'example', 'experiment', 'extra', 'exercise', 'solution', 'note'];
 const leafTypes = ['simulation', 'lesson-list'];
 const maxChartLines = 3;
 /** Until the lesson is saved, a new simulation has a temporary address */

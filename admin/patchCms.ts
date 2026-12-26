@@ -51,9 +51,14 @@ const patches = [
     to: 's=R(()=>!0),c=R(()=>n.current?.originalEntry)',
   },
   {
-    purpose: 'Lists the topics in the order of topics.ts, see sortTopics() in editorFixes.ts',
+    purpose: 'Lists the topics and statuses in their own order and by name, see fixList() in editorFixes.ts',
     from: 'return i?.order===`descending`&&da(s,i.key)===l&&u.reverse(),u},CZ=yZ(`groups`)',
-    to: 'return u.sort(globalThis.compareTopics)},CZ=yZ(`groups`)',
+    to: 'return globalThis.arrangeGroups(u)},CZ=yZ(`groups`)',
+  },
+  {
+    purpose: 'Shows the number of notes in the list, see fixList() in editorFixes.ts',
+    from: 'if(ua(a))return{type:`text`,value:Ta(e,t,{useTemplate:!0,template:a,useIndexFileLabel:!1})};',
+    to: 'if(a===`{{body}}`)return{type:`text`,value:globalThis.countNotes(t)};if(ua(a))return{type:`text`,value:Ta(e,t,{useTemplate:!0,template:a,useIndexFileLabel:!1})};',
   },
   {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',

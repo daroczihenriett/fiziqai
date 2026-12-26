@@ -2,6 +2,7 @@ import type {CmsConfig, Field} from '@sveltia/cms';
 
 import {basePath, repository, siteOrigin, workerUrl as loginUrl} from '../settings';
 import {templates} from '../src/preview/templates';
+import {statuses} from '../statuses';
 import {topics} from '../topics';
 import {aiModel, lessonInstructions} from './ai';
 import {workerUrl} from './worker';
@@ -29,6 +30,7 @@ const blocks = [
   'extra',
   'picture',
   'video',
+  'note',
 ];
 
 const lessonBody: Field = {
@@ -122,20 +124,35 @@ export const config: CmsConfig = {
       filter: {field: 'topic', pattern: '.+'},
       create: true,
       slug: '{{title}}',
-      summary: "{{title}}{{draft | ternary(' (rejtett)', '')}}",
+      table_columns: [
+        '_summary',
+        'topic',
+        // Shows the number of notes in the text, see fixList() in editorFixes.ts
+        {field: '{{body}}', label: 'Megjegyzések'},
+        {field: 'commit_author', label: 'Utoljára szerkesztette'},
+        {field: 'commit_date', label: 'Mikor'},
+      ],
       preview_path: `${basePath.slice(1)}{{slug}}`,
       reorder: {key: 'sidebar_position', group: 'topic'},
-      view_groups: {groups: [{name: 'topic', label: 'Témakör', field: 'topic'}], default: 'topic'},
+      view_groups: {
+        groups: [
+          {name: 'status', label: 'Állapot', field: 'status'},
+          {name: 'topic', label: 'Témakör', field: 'topic'},
+        ],
+        default: 'status',
+      },
       fields: [
         {name: 'title', label: 'Cím'},
         {name: 'topic', label: 'Témakör', widget: 'select', options: topics},
         {
-          name: 'draft',
-          label: 'Rejtett',
-          widget: 'boolean',
-          default: true,
-          required: false,
-          hint: 'Amíg be van kapcsolva, a tétel mentés után sem jelenik meg az oldalon.',
+          name: 'status',
+          label: 'Állapot',
+          widget: 'select',
+          options: statuses,
+          // Otherwise it would be a list of radio buttons
+          dropdown_threshold: 0,
+          default: 'in-progress',
+          hint: 'Az oldalon csak a közzétett tételek látszanak.',
         },
         {...lessonBody, default: newLesson},
       ],

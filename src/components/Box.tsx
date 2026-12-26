@@ -8,6 +8,8 @@ const boxes = {
   example: {label: 'Szemléletes példa', color: 'accent'},
   experiment: {label: 'Kísérletezz!', color: 'accent'},
   exercise: {label: 'Feladat', color: 'neutral'},
+  // Only in the preview, see src/markdown/notes.ts
+  note: {label: '📝 Megjegyzés', color: 'note'},
   // Closed until the reader opens them
   solution: {label: 'Megoldás', color: undefined},
   extra: {label: 'Kiegészítés', color: undefined},

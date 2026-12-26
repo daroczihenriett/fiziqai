@@ -7,13 +7,13 @@ import {workerUrl} from './worker';
 export type Values = {
   title?: string;
   topic?: string;
-  draft?: boolean;
+  status?: string;
   sidebar_position?: number;
   body?: string;
 };
 
 /** A saved lesson, in the format of the CMS */
-type Entry = {locales: {_default: {content: Values}}};
+export type Entry = {locales: {_default: {content: Values}}};
 
 /** An unsaved lesson, in the format of the CMS. The keys of the files are used in the values. */
 export type Draft = {
@@ -260,12 +260,12 @@ function showLatestVersion(key: string) {
 
 /**
  * The same text as a new lesson, which is listed among the unsaved ones, also if it is from the home
- * page. It is hidden, so that saving it does not publish the same lesson twice.
+ * page. It is not published, so that saving it does not show the same lesson twice.
  */
 async function createCopy(draft: Draft, note: string): Promise<Draft> {
   const {baseEntry, currentValues, ...rest} = draft;
   const {title = '', topic, body} = currentValues._default;
-  const values = {title: `${title} (${note})`, topic, draft: true, body};
+  const values = {title: `${title} (${note})`, topic, status: 'in-progress', body};
   return {
     ...rest,
     collectionName: 'lessons',

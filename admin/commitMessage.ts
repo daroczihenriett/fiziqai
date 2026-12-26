@@ -1,6 +1,7 @@
 import CMS from '@sveltia/cms';
 
 import {getTitle} from '../src/components/simulationPage';
+import {statuses} from '../statuses';
 import {describeChange} from './ai';
 import type {Draft, Values} from './draftSync';
 import {simulationTitles} from './simulations';
@@ -76,8 +77,18 @@ function describeSettings(before: Values, after: Values): string[] {
   return [
     before.title !== after.title && `új cím (a régi: „${before.title}”)`,
     before.topic !== after.topic && `átkerült ide: ${after.topic}`,
-    !!before.draft !== !!after.draft && (after.draft ? 'elrejtve' : 'megjelent az oldalon'),
+    before.status !== after.status && describeStatus(before.status, after.status),
   ].filter((change) => change !== false);
+}
+
+function describeStatus(before: string | undefined, after: string | undefined): string {
+  if (after === 'published') {
+    return 'megjelent az oldalon';
+  }
+  const label = statuses.find(({value}) => value === after)?.label ?? '';
+  // Without its symbol, e.g. `átnézésre vár`
+  const status = label.replace(/^\S+ /, '').toLowerCase();
+  return before === 'published' ? `lekerült az oldalról, ${status}` : status;
 }
 
 /** The parts that are only in one of the texts. Moving a part does not count as a change. */

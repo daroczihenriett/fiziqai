@@ -4,6 +4,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 
 import {basePath, siteOrigin} from './settings';
+import {removeNotes} from './src/markdown/notes';
 import rehypeDecimalComma from './src/markdown/rehypeDecimalComma';
 import remarkLessonBlocks from './src/markdown/remarkLessonBlocks';
 import {generateSidebar} from './src/sidebar';
@@ -43,6 +44,15 @@ const config: Config = {
     // .md files are plain Markdown: `v < 5` or `{` cannot break the page
     format: 'detect',
     emoji: false,
+    parseFrontMatter: async (file) => {
+      const {frontMatter, content} = await file.defaultParseFrontMatter(file);
+      // Every lesson has a topic, the home page does not
+      const isHidden = 'topic' in frontMatter && frontMatter.status !== 'published';
+      return {frontMatter: {...frontMatter, draft: isHidden}, content: removeNotes(content)};
+    },
+    // Visitors must not see the notes of the authors: the function above only removes them from the
+    // description of the page, and this from its text
+    preprocessor: ({fileContent}) => removeNotes(fileContent),
     hooks: {onBrokenMarkdownLinks: 'warn', onBrokenMarkdownImages: 'warn'},
   },
 

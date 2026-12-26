@@ -33,6 +33,7 @@ export const templates = {
     label: 'Kiegészítés',
     markdown: ':::extra[A kiegészítés címe]\nLenyitható, haladó részlet.\n:::',
   },
+  note: {label: '📝 Megjegyzés', markdown: ':::note\nÍrd ide, min kell még dolgozni.\n:::'},
 };
 
 export type TemplateName = keyof typeof templates;
