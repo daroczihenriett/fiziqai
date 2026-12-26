@@ -1,0 +1,77 @@
+import type * as Preset from '@docusaurus/preset-classic';
+import type {Config} from '@docusaurus/types';
+import rehypeKatex from 'rehype-katex';
+import remarkMath from 'remark-math';
+
+import {basePath, siteOrigin} from './settings';
+import rehypeDecimalComma from './src/markdown/rehypeDecimalComma';
+import remarkLessonBlocks from './src/markdown/remarkLessonBlocks';
+import {generateSidebar} from './src/sidebar';
+
+/** Opens the lesson in the editor. `pathname://` makes it an ordinary link, outside of Docusaurus. */
+function getEditUrl(docPath: string) {
+  const entry =
+    docPath === 'index.md' ? '_singletons/entries/home' : `lessons/entries/${docPath.replace('.md', '')}`;
+  return `pathname://${basePath}admin/index.html#/collections/${entry}`;
+}
+
+const config: Config = {
+  title: 'Fizikatételek',
+  tagline: 'Fizika érthetően, kipróbálható kísérletekkel',
+  favicon: 'img/logo.svg',
+  url: siteOrigin,
+  baseUrl: basePath,
+
+  future: {v4: true},
+  i18n: {defaultLocale: 'hu', locales: ['hu']},
+
+  // Lessons are saved from the editor, where nobody sees the build log: a mistake in one lesson
+  // must not stop the others from being published.
+  onBrokenLinks: 'warn',
+  markdown: {
+    // .md files are plain Markdown: `v < 5` or `{` cannot break the page
+    format: 'detect',
+    emoji: false,
+    hooks: {onBrokenMarkdownLinks: 'warn', onBrokenMarkdownImages: 'warn'},
+  },
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          path: 'lessons',
+          routeBasePath: '/',
+          sidebarItemsGenerator: generateSidebar,
+          // `1. tétel` and `2. tétel` must not get the same address
+          numberPrefixParser: false,
+          editUrl: ({docPath}) => getEditUrl(docPath),
+          // The same Markdown pipeline runs in the editor, see src/preview/renderLesson.ts
+          admonitions: false,
+          beforeDefaultRemarkPlugins: [remarkLessonBlocks],
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeDecimalComma, rehypeKatex],
+        },
+        blog: false,
+        theme: {
+          customCss: [
+            require.resolve('@fontsource-variable/source-sans-3/index.css'),
+            require.resolve('katex/dist/katex.min.css'),
+            './src/css/custom.css',
+          ],
+        },
+        sitemap: {ignorePatterns: [`${basePath}preview`]},
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    colorMode: {respectPrefersColorScheme: true},
+    navbar: {
+      title: 'Fizikatételek',
+      logo: {alt: '', src: 'img/logo.svg'},
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

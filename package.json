@@ -1,0 +1,70 @@
+{
+  "name": "fiziqai",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "admin": "vite build --config admin/vite.config.ts",
+    "start": "npm run admin && docusaurus start",
+    "build": "npm run admin && docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/faster": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@fontsource-variable/source-sans-3": "^5.0.0",
+    "@mdx-js/react": "^3.0.0",
+    "@sveltia/cms": "5.24.0",
+    "clsx": "^2.0.0",
+    "d3-scale": "^4.0.0",
+    "d3-shape": "^3.0.0",
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "katex": "^0.16.0",
+    "mathlive": "0.111.4",
+    "mdast-util-to-string": "^4.0.0",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rehype-katex": "^7.0.0",
+    "remark-directive": "^3.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/d3-scale": "^4.0.0",
+    "@types/d3-shape": "^3.0.0",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.3.0",
+    "mdast-util-directive": "^3.0.0",
+    "typescript": "~6.0.2",
+    "vfile": "^6.0.3",
+    "vite": "^8.4.6"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}

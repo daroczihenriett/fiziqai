@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" font-family="'Source Sans 3', 'Segoe UI', Roboto, sans-serif" font-size="24" fill="#1c2327">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#566369"/></marker>
+    <marker id="position" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17607a"/></marker>
+    <marker id="displacement" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a8456b"/></marker>
+  </defs>
+  <rect width="800" height="440" rx="12" fill="#fff"/>
+  <g stroke="#566369" stroke-width="2" marker-end="url(#axis)">
+    <path d="M70 380 H750"/>
+    <path d="M70 380 V30"/>
+  </g>
+  <text x="742" y="412" font-style="italic">x</text>
+  <text x="40" y="48" font-style="italic">y</text>
+  <path d="M160 130 C220 40 310 60 320 160 C330 270 380 300 440 240 C500 180 560 180 580 230 C592 262 610 280 650 280" fill="none" stroke="#1c2327" stroke-width="5"/>
+  <g stroke="#17607a" stroke-width="4" marker-end="url(#position)">
+    <path d="M70 380 L158 136"/>
+    <path d="M70 380 L643 282"/>
+  </g>
+  <path d="M160 130 L642 277" stroke="#a8456b" stroke-width="4" marker-end="url(#displacement)"/>
+  <circle cx="160" cy="130" r="7"/>
+  <circle cx="650" cy="280" r="7"/>
+  <text x="84" y="72">kiindulási<tspan x="84" dy="26">pont</tspan></text>
+  <text x="608" y="322">érkezési pont</text>
+  <text x="330" y="110">síkbeli pálya</text>
+  <g font-weight="700">
+    <text x="76" y="250" fill="#17607a">r<tspan font-size="17" dy="6">1</tspan></text>
+    <text x="400" y="364" fill="#17607a">r<tspan font-size="17" dy="6">2</tspan></text>
+    <text x="222" y="190" fill="#a8456b">Δr</text>
+  </g>
+</svg>

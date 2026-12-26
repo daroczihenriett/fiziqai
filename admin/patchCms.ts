@@ -1,0 +1,64 @@
+import type {Plugin} from 'vite';
+
+/**
+ * Corrections to the code of the CMS that no option or API covers. All of them make sure that
+ * unsaved text is never lost. The build stops if an update of the CMS changes the code around them.
+ */
+const patches = [
+  {
+    purpose: 'Hands over the text at least once a second during continuous typing, not only after a pause',
+    from: 'let r=i;(async()=>{await Ke(100),r===i&&c&&!s&&l()})()',
+    to: 'let r=i;(async()=>{await Ke(100),l.waiting??=Date.now(),(r===i||Date.now()-l.waiting>900)&&(l.waiting=void 0,c&&!s&&l())})()',
+  },
+  {
+    purpose: 'Changes made from the preview are backed up too, see changeBody() in preview.ts',
+    from: 'je=e=>{e.isTrusted&&r().current&&!r().current.interacted',
+    to: 'je=e=>{r().current&&!r().current.interacted',
+  },
+  {
+    purpose: 'Backs up regularly in that case too, lets draftSync.ts do it at once, and reports failures',
+    from: 'hh=()=>{globalThis.clearTimeout(rh)},gh=e=>{hh(),e&&eu()&&(rh=globalThis.setTimeout(()=>{lh(e)},500))}',
+    to: 'hh=()=>{globalThis.clearTimeout(rh),rh=0},gh=e=>{e&&eu()&&!rh&&(globalThis.backUpNow=()=>rh?(hh(),lh(e)):void 0,rh=globalThis.setTimeout(()=>{rh=0,lh(e).then(()=>globalThis.onBackup(!0),()=>globalThis.onBackup(!1))},250))}',
+  },
+  {
+    purpose: 'Lets draftSync.ts decide whether to continue with the unsaved text, without asking',
+    from: '(l=a&&!c?!0:await dh({timestamp:s,outdated:c}))',
+    to: '(l=await globalThis.canContinueDraft(o,e))',
+  },
+  {
+    purpose: 'Does not tell that the unsaved text is deleted, because draftSync.ts has kept a copy',
+    from: 'C.current={restored:l,deleted:!l,saved:!1}',
+    to: 'C.current={restored:l,deleted:!1,saved:!1}',
+  },
+  {
+    purpose: 'Gives draftSync.ts access to the backups',
+    from: '};n(()=>{D.current&&v(()=>E()?.ready())',
+    to: '};globalThis.draftBackups={isReady:tn,getAll:nn,put:O,remove:k};n(()=>{D.current&&v(()=>E()?.ready())',
+  },
+];
+
+export function patchCms(): Plugin {
+  const missing = new Set(patches);
+  return {
+    name: 'patch-cms',
+    transform(code, id) {
+      if (!id.includes('/@sveltia/cms/npm/')) {
+        return undefined;
+      }
+      let patched = code;
+      for (const patch of patches) {
+        if (patched.includes(patch.from)) {
+          patched = patched.replace(patch.from, () => patch.to);
+          missing.delete(patch);
+        }
+      }
+      return patched === code ? undefined : {code: patched, map: null};
+    },
+    buildEnd(error) {
+      if (!error && missing.size > 0) {
+        const purposes = [...missing].map(({purpose}) => purpose).join('\n');
+        this.error(`These corrections in admin/patchCms.ts no longer fit the CMS:\n${purposes}`);
+      }
+    },
+  };
+}

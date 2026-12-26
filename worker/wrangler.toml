@@ -1,0 +1,21 @@
+name = "fiziqai"
+main = "src/index.ts"
+compatibility_date = "2026-11-11"
+
+[vars]
+# Only people who can write to this repository can use the AI
+GITHUB_REPOSITORY = "daroczihenriett/fiziqai"
+# Only pages on these hosts can log in
+ALLOWED_DOMAINS = "daroczihenriett.github.io"
+
+# Set with `npx wrangler secret put NAME`:
+# GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ANTHROPIC_API_KEY
+
+# Storage of the unsaved drafts
+[[durable_objects.bindings]]
+name = "DRAFTS"
+class_name = "Drafts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Drafts"]

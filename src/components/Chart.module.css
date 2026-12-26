@@ -1,0 +1,112 @@
+.chart {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+}
+
+.chart figcaption {
+  font-weight: 650;
+}
+
+.plot {
+  position: relative;
+}
+
+.plot svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.plot text {
+  fill: var(--site-text-muted);
+  font-size: 14px;
+}
+
+.plot .axisName {
+  fill: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.grid,
+.axis {
+  stroke: var(--site-border);
+}
+
+.axis {
+  stroke: var(--site-text-muted);
+}
+
+.crosshair {
+  stroke: var(--site-text-muted);
+}
+
+.line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.area {
+  opacity: 0.12;
+}
+
+.point {
+  stroke: var(--ifm-background-color);
+  stroke-width: 2;
+}
+
+.tooltip {
+  position: absolute;
+  top: 12%;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--site-border);
+  border-radius: calc(var(--site-radius) / 2);
+  background: var(--ifm-background-color);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend span {
+  display: inline-block;
+  width: 1.2rem;
+  height: 3px;
+  margin-right: 0.45rem;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.chart details {
+  margin-top: 0.4rem;
+  color: var(--site-text-muted);
+  font-size: 0.9rem;
+}
+
+.chart summary {
+  cursor: pointer;
+}
+
+.chart table {
+  margin: 0.6rem 0 0;
+}
+
+/* The drawing shrinks on phones, the labels should not */
+@container (max-width: 600px) {
+  .plot text {
+    font-size: 22px;
+  }
+
+  .line {
+    stroke-width: 4;
+  }
+}

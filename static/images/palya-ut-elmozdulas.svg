@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" font-family="'Source Sans 3', 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1c2327">
+  <defs>
+    <marker id="direction" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d7aa5"/></marker>
+    <marker id="displacement" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a8456b"/></marker>
+  </defs>
+  <rect width="800" height="400" rx="12" fill="#fff"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round">
+    <path d="M50 340 C90 360 130 350 150 290" stroke="#1c2327"/>
+    <path d="M560 130 C610 110 630 170 670 140 C720 100 690 70 750 40" stroke="#1c2327"/>
+    <path d="M150 290 C165 200 230 220 300 180" stroke="#0d7aa5" marker-end="url(#direction)"/>
+    <path d="M300 180 C400 120 440 20 560 130" stroke="#0d7aa5"/>
+  </g>
+  <path d="M150 290 L551 134" stroke="#a8456b" stroke-width="4" marker-end="url(#displacement)"/>
+  <circle cx="150" cy="290" r="7"/>
+  <circle cx="560" cy="130" r="7"/>
+  <text x="116" y="286" font-weight="700">A</text>
+  <text x="564" y="112" font-weight="700">B</text>
+  <text x="180" y="150" fill="#0d7aa5">megtett út</text>
+  <text x="370" y="250" fill="#a8456b">elmozdulás</text>
+  <text x="700" y="140">pálya</text>
+</svg>

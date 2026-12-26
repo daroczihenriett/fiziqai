@@ -1,0 +1,18 @@
+{
+  "name": "fiziqai-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "sveltia-cms-auth": "github:sveltia/sveltia-cms-auth#9b51c2d61a35fac2e432cda4414ea4d9159f06ea"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.0.0",
+    "typescript": "~6.0.2",
+    "wrangler": "^4.171.1"
+  }
+}

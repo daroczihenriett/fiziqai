@@ -1,0 +1,76 @@
+.question {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.4rem 1.4rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  counter-increment: question;
+}
+
+.question::before {
+  content: counter(question) '. kérdés';
+  color: var(--site-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 0.8rem;
+  align-items: center;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--site-border);
+  border-radius: calc(var(--site-radius) / 2);
+  background: var(--ifm-background-color);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer:not([aria-disabled='true']):hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--site-primary-tint);
+}
+
+.answer[aria-disabled='true'] {
+  cursor: default;
+}
+
+.letter {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--site-surface);
+  font-weight: 650;
+  line-height: 1.7rem;
+  text-align: center;
+}
+
+.mark {
+  font-weight: 700;
+}
+
+.correct {
+  border-color: var(--site-correct);
+  background: var(--site-correct-tint);
+}
+
+.correct .mark {
+  color: var(--site-correct);
+}
+
+.wrong {
+  border-color: var(--site-wrong);
+  background: var(--site-wrong-tint);
+}
+
+.wrong .mark {
+  color: var(--site-wrong);
+}
+
+.feedback > p {
+  margin: 0.8rem 0 0;
+}

@@ -1,0 +1,121 @@
+/* On a phone, a player would keep the tap to itself, so the video could not be selected */
+@media (pointer: coarse) {
+  .editable iframe {
+    pointer-events: none;
+  }
+}
+
+.frame {
+  position: absolute;
+  right: -0.6rem;
+  left: -0.6rem;
+  z-index: 1;
+  border-radius: var(--site-radius);
+  box-shadow: 0 0 0 2px var(--ifm-color-primary);
+  /* The lesson stays usable under the frame */
+  pointer-events: none;
+}
+
+.frame button,
+.menu {
+  pointer-events: auto;
+}
+
+.actions {
+  position: absolute;
+  top: -1.9rem;
+  right: 0.8rem;
+  display: flex;
+  overflow: hidden;
+  border-radius: 0.7rem 0.7rem 0 0;
+}
+
+.actions button {
+  height: 2rem;
+  padding: 0 0.9rem;
+  border: 0;
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button + button {
+  border-left: 1px solid var(--ifm-background-color);
+}
+
+.actions button:hover,
+.insertButton:hover {
+  background: var(--ifm-color-primary-dark);
+}
+
+.insert {
+  position: absolute;
+  bottom: -1.9rem;
+  left: 50%;
+  translate: -50%;
+}
+
+.insertButton {
+  display: block;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  width: min(24rem, 86vw);
+  padding: 0.9rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  background: var(--ifm-background-color);
+}
+
+.floating {
+  position: absolute;
+  top: 2.6rem;
+  left: 50%;
+  translate: -50%;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+}
+
+.menu p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 600;
+}
+
+.menu button {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--site-border);
+  border-radius: calc(var(--site-radius) / 2);
+  background: var(--site-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.menu .ai {
+  grid-column: 1 / -1;
+  background: var(--site-primary-tint);
+  font-weight: 600;
+}

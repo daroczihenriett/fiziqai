@@ -1,0 +1,150 @@
+.box,
+.collapsible {
+  margin: 1.5rem 0;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.box {
+  padding: 1.1rem 1.4rem;
+}
+
+.box > :last-child,
+.content > :last-child {
+  margin-bottom: 0;
+}
+
+.primary {
+  border-color: transparent;
+  background: var(--site-primary-tint);
+}
+
+.accent {
+  border-color: transparent;
+  background: var(--site-accent-tint);
+}
+
+.problem {
+  border-color: var(--site-wrong);
+}
+
+.problem > .label {
+  color: var(--site-wrong);
+}
+
+.label {
+  margin: 0;
+  color: var(--site-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+/* A solution directly after its exercise reads as one card */
+:global(.box-exercise):has(+ :global(.box-solution)) {
+  margin-bottom: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+:global(.box-exercise) + :global(.box-solution) {
+  margin-top: 0;
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.collapsible > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible > summary::before {
+  content: '';
+  align-self: center;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid var(--ifm-color-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.collapsible[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.collapsible > summary .label {
+  color: var(--ifm-color-primary);
+  font-size: 1rem;
+}
+
+.collapsible > summary .title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.content {
+  padding: 0.3rem 1.4rem 1.2rem;
+}
+
+/* Numbered lists in solutions are the steps of the calculation */
+:global(.box-solution) .content > ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+:global(.box-solution) .content > ol > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.1rem 2.6rem;
+}
+
+:global(.box-solution) .content > ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--site-primary-tint);
+  color: var(--ifm-color-primary);
+  font-weight: 650;
+  line-height: 1.7rem;
+  text-align: center;
+}
+
+:global(.box-solution) .content > ol > li > :last-child {
+  margin-bottom: 0;
+}
+
+:global(.box-solution) .content > ol > li:last-child {
+  padding-bottom: 0;
+}
+
+:global(.box-solution) .content > ol > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  bottom: 0.15rem;
+  left: 0.82rem;
+  width: 1px;
+  background: var(--site-border);
+}

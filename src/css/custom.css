@@ -1,0 +1,113 @@
+/* Colours and typography of the whole site. Components use the --site-* variables. */
+:root {
+  --ifm-color-primary: #17607a;
+  --ifm-color-primary-dark: #15566e;
+  --ifm-color-primary-darker: #145168;
+  --ifm-color-primary-darkest: #104355;
+  --ifm-color-primary-light: #196a86;
+  --ifm-color-primary-lighter: #1a6f8c;
+  --ifm-color-primary-lightest: #1d7d9e;
+
+  --ifm-background-color: #fff;
+
+  --ifm-font-family-base: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --ifm-font-size-base: 112.5%;
+  --ifm-line-height-base: 1.6;
+  --ifm-heading-font-weight: 650;
+  --ifm-h1-font-size: 2.4rem;
+  --ifm-h2-font-size: 1.7rem;
+  --ifm-h3-font-size: 1.3rem;
+  --ifm-navbar-shadow: none;
+  --ifm-code-font-size: 88%;
+
+  --site-text-muted: #566369;
+  --site-border: #d8dfe2;
+  --site-surface: #f4f7f8;
+  --site-radius: 12px;
+  --site-primary-tint: #e8f2f5;
+  --site-accent-tint: #faf3e3;
+  --site-correct: #1f7a4a;
+  --site-correct-tint: #e7f4ec;
+  --site-wrong: #b3392f;
+  --site-wrong-tint: #fbecea;
+  --site-series-1: #0d7aa5;
+  --site-series-2: #c07d1a;
+  --site-series-3: #a8456b;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6cb9d2;
+  --ifm-color-primary-dark: #51acc9;
+  --ifm-color-primary-darker: #44a6c5;
+  --ifm-color-primary-darkest: #328aa6;
+  --ifm-color-primary-light: #87c6db;
+  --ifm-color-primary-lighter: #94cddf;
+  --ifm-color-primary-lightest: #bde0eb;
+  --ifm-background-color: #14191c;
+  --ifm-background-surface-color: #14191c;
+
+  --site-text-muted: #a3b0b6;
+  --site-border: #344046;
+  --site-surface: #1c2327;
+  --site-primary-tint: #1a2f38;
+  --site-accent-tint: #302818;
+  --site-correct: #63c08c;
+  --site-correct-tint: #172e22;
+  --site-wrong: #ee8a80;
+  --site-wrong-tint: #391f1d;
+  --site-series-1: #2f9fc9;
+  --site-series-2: #c48a2e;
+  --site-series-3: #cc6296;
+}
+
+.button {
+  font-family: inherit;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--site-border);
+}
+
+.markdown {
+  counter-reset: question;
+}
+
+.markdown h2 {
+  margin-top: 3rem;
+}
+
+/* Images, with an optional caption: an *italic* line right below the image */
+.markdown p > img {
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--site-radius);
+}
+
+.markdown p > img + em,
+.markdown p > img + br + em {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--site-text-muted);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+/* The default 1.21em is too large next to the text font */
+.katex {
+  font-size: 1.12em;
+}
+
+/* Long formulas continue on a new line on phones, or scroll if they cannot be broken */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+
+.katex-display > .katex {
+  white-space: normal;
+}
+
+.katex-display .base {
+  margin: 0.25em 0;
+}

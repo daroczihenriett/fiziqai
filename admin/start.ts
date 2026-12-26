@@ -1,0 +1,45 @@
+import 'katex/dist/katex.min.css';
+import './editor.css';
+import './translations';
+
+import CMS from '@sveltia/cms';
+
+import {parseLesson} from '../src/markdown/parseLesson';
+import ChartTable from './ChartTable';
+import {registerComponents} from './components';
+import {config} from './config';
+import {startDraftSync} from './draftSync';
+import {fixEditor} from './editorFixes';
+import {connectPreview, LessonPreview} from './preview';
+import SimulationField from './SimulationField';
+import {claimEditor} from './singleTab';
+import {authorizeWorkerRequests} from './worker';
+
+authorizeWorkerRequests();
+void claimEditor();
+registerComponents();
+CMS.registerFieldType('chart-table', ChartTable);
+CMS.registerFieldType('simulation', SimulationField);
+CMS.registerPreviewTemplate('lessons', LessonPreview);
+CMS.registerPreviewTemplate('home', LessonPreview);
+connectPreview();
+fixEditor();
+startDraftSync();
+
+CMS.registerValidator({
+  validate: ({collection, data}) => {
+    const {tree, problems} = parseLesson(String(data.body ?? ''));
+    const [first] = tree.children;
+    const isPlainText =
+      first?.type === 'paragraph' &&
+      !first.children.some(({type}) => type === 'inlineMath' || type === 'image');
+    if (collection === 'lessons' && !isPlainText) {
+      problems.push(
+        'Az első bekezdés a kezdőlapon is megjelenik: egy-két mondat legyen, képlet és kép nélkül.',
+      );
+    }
+    return {body: problems};
+  },
+});
+
+void CMS.init({config});

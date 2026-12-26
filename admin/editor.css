@@ -1,0 +1,404 @@
+/* The look of the site in the editor. The --sui-* colours belong to the CMS. */
+
+/* Blocks have the colours of their boxes on the site */
+[data-component-name] {
+  --block-color: var(--sui-color-background);
+}
+
+[data-component-name='x-theorem'] {
+  --block-color: light-dark(#e8f2f5, #1a2f38);
+}
+
+:is([data-component-name='x-example'], [data-component-name='x-experiment']) {
+  --block-color: light-dark(#faf3e3, #302818);
+}
+
+.component.block[data-component-name^='x-'] {
+  /* Unlike hidden, it lets the toolbar of the text stick to the top */
+  overflow: clip;
+  border: 1px solid light-dark(#d8dfe2, #344046);
+  border-radius: 12px;
+  background: var(--block-color);
+}
+
+.component.block[data-component-name^='x-'] > .header {
+  border: 0;
+  background: transparent;
+  color: var(--sui-color-text-secondary);
+}
+
+/* While the text of a block is edited, its toolbar takes the place of the main one, which is inactive */
+.sui.toolbar:has(> .inner[inert]) {
+  visibility: hidden;
+}
+
+[data-key-path='body']:has(.sui.toolbar > .inner[inert]) .component.block .sui.toolbar {
+  top: 0;
+  z-index: 101;
+}
+
+/* The list of answers would stick too */
+.component.block .toolbar:not(.sui) {
+  position: static;
+}
+
+/* Wide content must not make the pane wider than the phone */
+.content-area {
+  min-width: 0;
+}
+
+.chart-table {
+  overflow-x: auto;
+}
+
+/* The CMS throws away what is typed while it is saving the lesson */
+.content-editor:has([data-label='Mentés…']) .content-area {
+  opacity: 0.6;
+  interactivity: inert;
+}
+
+/* Whether the unsaved text is in the cloud, in the empty middle of the top bar */
+.draft-status {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 1000;
+  height: 56px;
+  translate: -50%;
+  color: var(--sui-color-text-secondary);
+  font: 14px / 56px 'Source Sans 3', system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+/* Formulas in the text */
+[data-component-name='x-formula'] {
+  cursor: pointer;
+}
+
+[data-component-name='x-formula']:hover {
+  outline: 2px solid light-dark(#17607a, #6cb9d2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Table of a chart */
+.chart-table table {
+  border-collapse: collapse;
+}
+
+.chart-table td {
+  padding: 2px;
+}
+
+.chart-table input {
+  width: 7em;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--sui-textbox-border-color);
+  border-radius: 6px;
+  background: var(--sui-textbox-background-color);
+  color: var(--sui-textbox-color);
+  font: inherit;
+}
+
+.chart-table tr:first-child input {
+  font-weight: 600;
+}
+
+.chart-table td button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Choice of a simulation */
+.simulation-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.simulation-field select {
+  flex: 1 1 200px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--sui-textbox-border-color);
+  border-radius: 8px;
+  background: var(--sui-textbox-background-color);
+  color: var(--sui-textbox-color);
+  font: inherit;
+}
+
+/* Our own dialogs: formula, simulation and AI */
+.lesson-dialog {
+  --accent: light-dark(#17607a, #6cb9d2);
+  --on-accent: light-dark(#fff, #14191c);
+  --line: light-dark(#d8dfe2, #344046);
+  box-sizing: border-box;
+  width: min(44rem, 100vw);
+  max-height: 100dvh;
+  margin: auto;
+  padding: 20px 24px 0;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: light-dark(#fff, #14191c);
+  color: light-dark(#1c1e21, #e3e3e3);
+  font: 16px / 1.5 'Source Sans 3', 'Merriweather Sans', system-ui, sans-serif;
+}
+
+.lesson-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.lesson-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.lesson-dialog h3 {
+  margin: 16px 0 6px;
+  font-size: 16px;
+}
+
+.lesson-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.lesson-dialog .hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.lesson-dialog iframe {
+  width: 100%;
+  height: 42vh;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.lesson-dialog summary {
+  cursor: pointer;
+}
+
+.lesson-dialog .error {
+  margin: 6px 0;
+  color: light-dark(#b3392f, #ee8a80);
+}
+
+.lesson-dialog .error:empty {
+  display: none;
+}
+
+:is(.lesson-dialog, .chart-table) .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Always in sight, above the math keyboard of a phone */
+.lesson-dialog footer.buttons {
+  position: sticky;
+  bottom: var(--keyboard-space, 0);
+  justify-content: flex-end;
+  margin: 10px -24px 0;
+  padding: 12px 24px;
+  background: inherit;
+}
+
+.lesson-dialog form {
+  background: inherit;
+}
+
+.lesson-dialog::after {
+  content: '';
+  display: block;
+  height: var(--keyboard-space, 0);
+}
+
+.lesson-dialog .suggestions,
+.lesson-dialog .shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+:is(.lesson-dialog, .chart-table, .simulation-field) .button,
+.lesson-dialog :is(.suggestions, .shortcuts) button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 1px solid light-dark(#b9c4c9, #4a5a62);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lesson-dialog :is(.suggestions, .shortcuts) button {
+  min-height: 34px;
+  padding: 3px 12px;
+}
+
+.lesson-dialog .button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.lesson-dialog button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lesson-dialog :is(button, .button, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lesson-dialog .button:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lesson-dialog input[type='file'] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lesson-dialog .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-dialog .photos li {
+  position: relative;
+}
+
+.lesson-dialog .photos img {
+  display: block;
+  height: 84px;
+  border-radius: 8px;
+}
+
+.lesson-dialog .photos button {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: light-dark(#1c1e21, #e3e3e3);
+  color: light-dark(#fff, #14191c);
+  cursor: pointer;
+}
+
+.lesson-dialog .switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+
+.lesson-dialog .switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.formula-field math-field {
+  display: block;
+  padding: 14px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 28px;
+}
+
+/* As MathLive does it when the keyboard is in the body */
+.lesson-dialog > .ML__keyboard {
+  position: fixed;
+  inset: 0;
+  /* Without this, its last row is cut off at the bottom */
+  --keyboard-padding-top: 0px;
+}
+
+/* The menu only has options that lessons do not need */
+.formula-field math-field::part(menu-toggle) {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .lesson-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    padding: 14px 16px 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Between the back and the save button */
+  .draft-status {
+    left: 56px;
+    translate: none;
+  }
+
+  /* A single row, to leave room for the text above the keyboard */
+  [data-key-path='body'] .sui.toolbar,
+  [data-key-path='body'] .sui.toolbar > .inner {
+    flex-wrap: nowrap !important;
+  }
+
+  [data-key-path='body'] .sui.toolbar {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  [data-key-path='body'] .sui.toolbar > .inner > * {
+    flex: none;
+  }
+
+  /* Its toolbar does not fit on a phone */
+  [data-key-path='body'] .fullscreen-toggle {
+    display: none;
+  }
+}
+
+/* A phone held sideways: only the formula and the buttons fit above the math keyboard, side by side */
+@media (min-width: 641px) and (max-height: 500px) {
+  .lesson-dialog h2 {
+    display: none;
+  }
+
+  .lesson-dialog footer.buttons {
+    width: fit-content;
+    margin: 0 0 0 auto;
+    background: none;
+  }
+}
