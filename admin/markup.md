@@ -77,6 +77,6 @@ A table with plain numbers. The first column is the horizontal axis, the other c
 
 ## Other parts
 
-- Simulation: `::simulation[/simulations/galilei-lejto.txt]`. The file is in `static/simulations`. Only use one that exists.
+- Simulation: `::simulation[/simulations/galilei-lejto.html.txt]`. The file is in `static/simulations`. Only use one that exists.
 - Image with a caption: `![Description](/images/file.jpg)`, and on the next line `*Caption*`. The files are in `static/images`.
 - Video or PhET simulation: a YouTube or phet.colorado.edu link alone in a paragraph becomes a player: `[Title](https://www.youtube.com/watch?v=…)`.

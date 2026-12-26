@@ -140,7 +140,7 @@ A Galilei-lejtő segítségével lehet szemléltetni az egyenes vonalú egyenlet
 - Egy lejtőn egy golyót indítunk el, amelynek az útja során 1 : 4 : 9 : 16 arányú távolságokban vannak csengők elhelyezve. A golyó elindítása után egyenletes időközönként halljuk a csengőket megszólalni.
 :::
 
-::simulation[/simulations/galilei-lejto.txt]
+::simulation[/simulations/galilei-lejto.html.txt]
 
 Tehát a golyó sebessége nem állandó, hiszen egyenlő időegység alatt egyre nagyobb utakat tesz meg (minden egyes szakaszt egyre nagyobb átlagsebességgel tesz meg). A megtett út az idő négyzetével arányos.
 

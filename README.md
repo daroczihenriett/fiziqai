@@ -39,6 +39,12 @@ The "Hiba vagy ötlet" button of the editor opens a GitHub issue (`.github/ISSUE
 
 A simulation is one text file with its HTML, styles and script. The author has them made with AI in the editor, and `src/components/Simulation.tsx` runs them in a sandboxed frame, without access to the network or to the login of the author.
 
+The simulations are HTML, but their names end in `.html.txt`, so that the server sends them as text, which browsers never run:
+
+- As `.html`, each one would also be a page of its own. Opened directly, it would run outside of the sandboxed frame, at the address where the editor stores the GitHub login, so a bad simulation could read a token that can change the repository.
+- An ending of our own, such as `.htmlx`, is only safe while the server labels unknown files as such. Without a label, browsers guess from the content, and would run it as HTML.
+- Real `.html` files outside of `static/`, built into the site, would be safe too, but the editor saves new simulations straight into `static/`, so loading, saving and preview would all be more complicated.
+
 The markup of the lessons is described in [admin/markup.md](admin/markup.md), which is also part of the AI instructions.
 
 ## Publishing

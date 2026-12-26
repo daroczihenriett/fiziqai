@@ -77,12 +77,17 @@ export default function SimulationField({
   );
 }
 
-/** `Rezgő rugó` → `rezgo-rugo.txt` */
+/** `Rezgő rugó` → `rezgo-rugo.html.txt`, or `rezgo-rugo-2.html.txt` if the site already has that */
 function createFileName(code: string): string {
   const words = getTitle(code)
     .normalize('NFD')
     .replace(/\p{Mark}/gu, '')
     .toLowerCase()
     .match(/[a-z0-9]+/g);
-  return `${words?.join('-') ?? 'szimulacio'}.txt`;
+  const name = words?.join('-') ?? 'szimulacio';
+  let fileName = `${name}.html.txt`;
+  for (let number = 2; Object.hasOwn(simulationTitles, `/simulations/${fileName}`); number++) {
+    fileName = `${name}-${number}.html.txt`;
+  }
+  return fileName;
 }

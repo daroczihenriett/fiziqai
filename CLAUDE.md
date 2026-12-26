@@ -18,8 +18,8 @@ Hungarian physics lessons for a secondary school student, built with Docusaurus.
 
 ## Simulations
 
-A simulation is one file in `static/simulations/`: a `<title>`, a `<style>`, the HTML and a `<script>`. The author has them made with AI in the editor (`admin/SimulationDialog.tsx`). To write one by hand, follow the same instructions (`simulationInstructions` in `admin/ai.ts`), with `galilei-lejto.txt` as the example. `createPage()` in `src/components/simulationPage.ts` adds the colours of the site and the look of the controls.
+A simulation is one file in `static/simulations/`: a `<title>`, a `<style>`, the HTML and a `<script>`. The author has them made with AI in the editor (`admin/SimulationDialog.tsx`). To write one by hand, follow the same instructions (`simulationInstructions` in `admin/ai.ts`), with `galilei-lejto.html.txt` as the example. `createPage()` in `src/components/simulationPage.ts` adds the colours of the site and the look of the controls.
 
-The code usually comes from a model, and the site shares its origin with the GitHub token of the author. So it must only ever run in the frame of `src/components/Simulation.tsx`: never add `allow-same-origin` to its `sandbox`, never loosen the content security policies in `simulationPage.ts` and `docusaurus.config.ts`, and never save the code as `.html`.
+The code usually comes from a model, and the site shares its origin with the GitHub token of the author. So it must only ever run in the frame of `src/components/Simulation.tsx`: never add `allow-same-origin` to its `sandbox`, never loosen the content security policies in `simulationPage.ts` and `docusaurus.config.ts`, and never publish the code as `.html` (README.md tells why it is `.html.txt`).
 
 The numbers shown must agree with the text of every lesson that has the simulation.

@@ -10,7 +10,7 @@ import {createPage, getColors, getTitle, type PageMessage} from './simulationPag
 const maxHeight = 1600;
 
 type SimulationProps = {
-  /** The file, e.g. `/simulations/galilei-lejto.txt` */
+  /** The file, e.g. `/simulations/galilei-lejto.html.txt` */
   name: string;
 };
 
@@ -21,8 +21,8 @@ export default function Simulation({name}: SimulationProps) {
 
 /**
  * The code is usually written by AI, so it runs in a frame that cannot use the network and cannot
- * reach the rest of the site, e.g. the login of the author. The file is not HTML, so it cannot be
- * opened outside of this frame either.
+ * reach the rest of the site, e.g. the login of the author. The file is published as text, so it
+ * cannot run outside of this frame either, see README.md.
  */
 function SimulationFrame({name}: SimulationProps) {
   const url = useBaseUrl(name);
