@@ -208,7 +208,7 @@ export function describeAiError(error: unknown): string {
   if (
     error instanceof Anthropic.APIError &&
     // The Worker answers 424 if the API key is wrong
-    (error.status === 402 || error.status === 424 || error.message.includes('credit balance'))
+    (error.status === 402 || error.status === 424 || /credit balance|usage limits/.test(error.message))
   ) {
     return 'Elfogyott az AI-ra befizetett összeg, vagy nem jó a beállítása. Szólj annak, aki az oldalt karbantartja!';
   }

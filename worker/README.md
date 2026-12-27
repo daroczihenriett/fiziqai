@@ -30,7 +30,7 @@ A small [Cloudflare Worker](https://developers.cloudflare.com/workers/), which t
 
    On the page of the new app, copy the **Client ID** and select **Generate a new client secret**: step 4 asks for both. Then select **Install App**, and install it on the same account, for this repository only. Without this, logging in and reading work, but saving fails with "Resource not accessible by integration".
 
-3. **Get a Claude API key** at <https://platform.claude.com/settings/keys>. Buy a small prepaid credit and leave auto-reload off, so that the credit is also the limit of the costs.
+3. **Get a Claude API key** at <https://platform.claude.com/settings/keys>. Buy a small prepaid credit and leave auto-reload off, so that the credit is also the limit of the costs. Set a monthly spend limit too: the Worker passes on every request of an editor, whatever it costs.
 
 4. **Store the secrets.** Each command asks for the value, so it does not end up in a file or in the history of the terminal:
 
