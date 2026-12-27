@@ -13,6 +13,7 @@ Hungarian physics lessons for a secondary school student, built with Docusaurus.
 - `lessons/utmutato.md` is the guide of the authors. When the editor changes, keep its texts and the names of the buttons in it correct.
 - Keep it simple: no new dependency or abstraction unless a lesson or the author needs it now.
 - `@sveltia/cms` and `mathlive` are pinned, because `admin/patchCms.ts`, `admin/editorPane.ts`, `admin/editorFixes.ts` and `admin/editor.css` depend on the inner structure of the editor. After an update, check that opening and saving a lesson leaves the untouched parts of the file as they were.
+- The site shares its origin with the GitHub token of the author (README.md, Security). Never let text, titles or uploads get into the page as HTML or script, and only publish raster images from the editor. Escape `<` in any JSON within a `<script>`.
 - Do not invent links, videos, licences or historical claims. Open and check every source.
 - Check `npm run typecheck` and `npm run build`, then look at the page in a browser, in light and dark mode and at phone width.
 

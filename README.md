@@ -57,4 +57,16 @@ The repository belongs to the author's GitHub account, and the developer is a co
 4. Set the name of the repository, the address of the site and the address of the Worker in `settings.ts` and `worker/wrangler.toml`.
 5. Push the `main` branch. Every push publishes the site, and so does every save in the editor, which is at `/admin/` on the site.
 
+6. In **Settings → Rules → Rulesets**, add a branch ruleset for the default branch with only **Restrict deletions** and **Block force pushes**, so that nobody can erase the earlier versions. Do not require pull requests or checks: the editor could not save.
+
 Create the repository in the right account at once: the address of a GitHub Pages site changes with its owner.
+
+## Security
+
+The browser keeps the GitHub login of the author at the address of the site, where every script can read it. So nothing that the author pastes, uploads or gets from the AI may run as a script there: HTML is shown as text, only pictures can be uploaded (no SVG, which can have scripts), and simulations run in a sandboxed frame. The login can only change the content of this repository, not its settings or workflows. The Worker only accepts the logins of this editor, and only from those who can write to the repository.
+
+- Everyone with write access needs two-factor authentication, and so do the Cloudflare and Claude accounts.
+- Do not turn on GitHub Pages for another repository of the same account: its scripts could read the login too.
+- If a device is lost, its owner revokes the app at <https://github.com/settings/apps/authorizations> and logs in again. Logging out only makes that one browser forget the login.
+- Before somebody renames their GitHub account, they have to save every lesson, because the unsaved ones are stored under the old name. The account that owns the repository should not be renamed: anyone could take its old name, and with it the address of the site.
+- Before the first save, turn on **Keep my email addresses private** in the settings of a new author's account: the history of the repository is public.
