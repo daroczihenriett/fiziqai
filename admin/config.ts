@@ -134,11 +134,11 @@ export const config: CmsConfig = {
         'topic',
         // The list can also be grouped by topic, and the CMS remembers that
         'status',
-        // Counted from the text, see fixList() in editorFixes.ts
-        {field: '{{body | length}}', label: '📏'},
+        // What these show comes from fixList() in editorFixes.ts
+        {field: '{{body | words}}', label: '📏'},
         {field: '{{body | notes}}', label: '📝'},
-        {field: 'commit_author', label: 'Mentette'},
-        {field: 'commit_date', label: 'Mikor'},
+        {field: 'commit_author', label: 'Utoljára módosította'},
+        {field: 'commit_date', label: 'Utoljára módosítva'},
       ],
       preview_path: `${basePath.slice(1)}{{slug}}`,
       reorder: {key: 'sidebar_position', group: 'topic'},

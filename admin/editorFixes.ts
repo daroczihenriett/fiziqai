@@ -1,19 +1,21 @@
 // Small corrections to how the CMS behaves. They depend on its inner structure, so check them after
 // an update of @sveltia/cms.
 
-import {countNotes, removeNotes} from '../src/markdown/notes';
+import {countNotes} from '../src/markdown/notes';
+import {countWords} from '../src/markdown/parseLesson';
 import {statuses} from '../statuses';
 import {topics} from '../topics';
 import type {Entry} from './draftSync';
 import {closePreviewButton, currentPart, getEditor, revealInEditor} from './editorPane';
 
 type Group = {name: string; entries: Entry[]};
+type ListedEntry = Entry & {commitAuthor?: {name: string; login?: string}};
 
 declare global {
   /** The CMS would sort the groups of lessons alphabetically, and show the values of the statuses */
   var arrangeGroups: (groups: Group[]) => Group[];
-  /** The columns of the list that are counted from the text of a lesson, see config.ts */
-  var countedColumns: Record<string, (entry: Entry) => string>;
+  /** What to show in some columns of the list, by their name in config.ts */
+  var customColumns: Record<string, (entry: ListedEntry) => string>;
 }
 
 export function fixEditor() {
@@ -42,10 +44,12 @@ function fixList() {
   };
   const getBody = ({locales}: Entry): string => locales._default.content.body ?? '';
   // Zero is not shown
-  globalThis.countedColumns = {
-    '{{body | length}}': (entry) =>
-      (removeNotes(getBody(entry)).trim().length || '').toLocaleString('hu'),
+  globalThis.customColumns = {
+    // Rounded up to tens, because it only tells how far the lesson is
+    '{{body | words}}': (entry) => String(Math.ceil(countWords(getBody(entry)) / 10) * 10 || ''),
     '{{body | notes}}': (entry) => String(countNotes(getBody(entry)) || ''),
+    // The name in a commit made outside of the editor can be anything
+    commit_author: ({commitAuthor}) => commitAuthor?.login ?? commitAuthor?.name ?? '',
   };
 }
 
