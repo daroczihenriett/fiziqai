@@ -117,9 +117,6 @@ async function synchronize() {
   const isChanged = Object.keys({...Object.fromEntries(drafts), ...synced}).some(
     (key) => drafts.get(key)?.version !== synced[key],
   );
-  if (isChanged) {
-    showStatus('Mentés a felhőbe…');
-  }
   const isCloudCheckDue =
     document.visibilityState === 'visible' &&
     performance.now() - lastCloudCheck > cloudCheckInterval;
@@ -150,8 +147,8 @@ async function synchronize() {
 
   const isOpenDraft = [...drafts.keys()].some(isOpen);
   showStatus(
-    isOpenDraft ? '✓ Felhőbe mentve' : '',
-    'Bármelyik eszközödön folytathatod. Az oldalon akkor jelenik meg, ha a Mentés gombra kattintasz.',
+    isOpenDraft ? 'Nem mentett, csak te látod' : '',
+    'A szöveged biztonságban van a felhőben, bármelyik eszközödön folytathatod. A többiek akkor látják, ha a Mentés gombra kattintasz.',
   );
 }
 
@@ -381,7 +378,7 @@ async function request(
   return response;
 }
 
-/** A short note at the top of the editor */
+/** A short note at the top of the editor, only visible while there is something to save: see editor.css */
 function showStatus(text: string, explanation = '') {
   if (isBackupFailing) {
     text = '⚠ Nincs megőrizve, mentsd el!';

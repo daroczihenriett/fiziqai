@@ -37,8 +37,10 @@ Tankönyvből ne tölts fel képet vagy szöveget, mert az oldal nyilvános. Ké
 
 ## Mentés
 
-- **✓ Felhőbe mentve** (felül): amit írtál, biztonságban van, de csak te látod. Ez magától történik. Ugyanazzal a fiókkal másik gépen vagy telefonon is folytathatod.
-- **Mentés** gomb: innentől a másik is látja. Ha a tétel közzétett, egy-két perc múlva az oldalon is megjelenik.
+Amit írsz, magától a felhőbe kerül, de amíg nem mented el, csak te látod. Ilyenkor a **Mentés** gomb sárga, és felül ez áll: **Nem mentett, csak te látod**. A tételek listájában **Nem mentett** címke jelzi.
+
+- **Ha még nem végeztél:** nyugodtan bezárhatod, a szöveged biztonságban van. Ugyanazzal a fiókkal másik gépen vagy telefonon is folytathatod.
+- **Ha elkészültél:** kattints a **Mentés** gombra. Innentől a másik is látja. Ha a tétel közzétett, egy-két perc múlva az oldalon is megjelenik.
 
 A már **közzétett** tételnél tehát minden mentés kikerül a nyilvános oldalra.
 

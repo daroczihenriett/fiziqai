@@ -61,21 +61,60 @@
   interactivity: inert;
 }
 
-/* Whether the unsaved text is in the cloud, in the empty middle of the top bar */
+/* Unsaved text must be evident, because nobody else sees it. The save button is only active then. */
+.content-editor [data-label='Mentés']:not([aria-disabled='true']),
+.draft-status {
+  background: #f2b544 !important;
+  color: #1c1e21 !important;
+}
+
+/* It catches the eye when the text changes, but does not distract from writing after that */
+.content-editor [data-label='Mentés']:not([aria-disabled='true']) {
+  border-color: transparent;
+  font-weight: 600;
+  animation: unsaved 1.2s ease-out 5;
+}
+
+@keyframes unsaved {
+  from {
+    box-shadow: 0 0 0 0 #f2b544;
+  }
+
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-editor [data-label='Mentés'] {
+    animation: none !important;
+  }
+}
+
+/* In the empty middle of the top bar */
 .draft-status {
   position: fixed;
-  top: 0;
+  top: 13px;
   left: 50%;
   z-index: 1000;
-  height: 56px;
+  padding: 0 14px;
+  border-radius: 15px;
   translate: -50%;
-  color: var(--sui-color-text-secondary);
-  font: 14px / 56px 'Source Sans 3', system-ui, sans-serif;
+  font: 600 14px / 30px 'Source Sans 3', system-ui, sans-serif;
   white-space: nowrap;
 }
 
-/* The search box is there in the list of lessons */
-body:not(:has(.content-editor)) .draft-status {
+/* Leaves room for it. The whole title is in the form too. */
+.content-editor [role='toolbar'] > .inner > h2 {
+  overflow: hidden;
+  max-width: calc(50vw - 180px);
+  margin-inline-end: auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.draft-status:empty,
+body:not(:has(.content-editor [data-label='Mentés']:not([aria-disabled='true']))) .draft-status {
   display: none;
 }
 
@@ -403,8 +442,14 @@ body:not(:has(.content-editor)) .draft-status {
 @media (max-width: 640px) {
   /* Between the back and the save button */
   .draft-status {
-    left: 56px;
+    top: 8px;
+    left: 52px;
+    max-width: 165px;
+    padding: 4px 12px;
     translate: none;
+    line-height: 16px;
+    white-space: normal;
+    text-wrap: balance;
   }
 
   /* A single row, to leave room for the text above the keyboard */
