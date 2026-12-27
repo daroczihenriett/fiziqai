@@ -243,7 +243,8 @@ function registerPicture() {
     icon: 'image',
     summary: '{{alt}}',
     fields: [
-      {name: 'src', label: 'Kép', widget: 'image'},
+      // Images of other websites are blocked, see docusaurus.config.ts
+      {name: 'src', label: 'Kép', widget: 'image', choose_url: false},
       {name: 'alt', label: 'Mi látható a képen?', required: false},
       {name: 'caption', label: 'Képaláírás', required: false, ...singleLine},
     ],

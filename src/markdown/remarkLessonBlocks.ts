@@ -1,5 +1,8 @@
 import type {
+  Definition,
   Html,
+  Image,
+  Link,
   List,
   ListItem,
   Paragraph,
@@ -24,6 +27,7 @@ const leafTypes = ['simulation', 'lesson-list'];
 const maxChartLines = 3;
 /** Until the lesson is saved, a new simulation has a temporary address */
 const simulationFile = /^(\/simulations\/\S+\.txt|blob:\S+)$/;
+const imageFile = /^(\/images\/\S+\.\w+|blob:\S+)$/;
 
 /**
  * Turns the lesson-specific blocks (see admin/markup.md) into components, which are registered in
@@ -46,6 +50,11 @@ export default function remarkLessonBlocks() {
           break;
         case 'html':
           transformHtml(node, index!, parent!, file);
+          break;
+        case 'link':
+        case 'definition':
+        case 'image':
+          checkAddress(node, file);
           break;
         case 'heading':
           // Pasted text may have a first-level heading, but that is the title of the lesson
@@ -81,6 +90,27 @@ function transformHtml(node: Html, index: number, parent: Parent, file: VFile) {
   parent.children[index] = isBlock
     ? {type: 'paragraph', position: node.position, children: [text]}
     : text;
+}
+
+/** Docusaurus would stop publishing the whole site because of one wrong address. */
+function checkAddress(node: Link | Definition | Image, file: VFile) {
+  const isRight = node.type !== 'image' || node.url === '' || imageFile.test(node.url);
+  if (!isRight || !canParse(node.url)) {
+    file.message(`Hibás ${node.type === 'image' ? 'kép' : 'link'}: ${node.url}`, node.position);
+    node.url = '';
+  }
+}
+
+function canParse(address: string): boolean {
+  try {
+    // Other websites can have their own rules for the percent signs
+    if (!/^https?:/.test(address)) {
+      decodeURI(address);
+    }
+    return URL.canParse(address, 'https://example.com');
+  } catch {
+    return false;
+  }
 }
 
 function transformBlock(node: ContainerDirective, file: VFile) {
