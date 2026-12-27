@@ -35,6 +35,7 @@ Ez a test egyenletesen mozog. Írd át a számokat úgy, hogy 3 másodperc után
 | 2 | 4 |
 | 3 | 6 |
 | 4 | 8 |
+| 5 | 10 |
 :::
 
 ## 4. Melyik a helyes válasz?
