@@ -20,9 +20,9 @@ export default function Simulation({name}: SimulationProps) {
 }
 
 /**
- * The code is usually written by AI, so it runs in a frame that cannot use the network and cannot
- * reach the rest of the site, e.g. the login of the author. The file is published as text, so it
- * cannot run outside of this frame either, see README.md.
+ * The code is usually written by AI, so it runs in a frame that cannot reach the rest of the site,
+ * e.g. the login of the author. The file is published as text, so it cannot run outside of this
+ * frame either, see README.md.
  */
 function SimulationFrame({name}: SimulationProps) {
   const url = useBaseUrl(name);

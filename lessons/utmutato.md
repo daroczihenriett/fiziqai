@@ -64,7 +64,7 @@ A megjegyzések és a félkész tételek a GitHubon nyilvánosan olvashatók, ez
 - **Az összes szimulációt** a felső sávban a lombik ikonnal nyithatod meg (telefonon a ☰ menüben a **Szimulációk** sorral). Ott ki is próbálhatod őket, és látod, melyik tételben vannak.
 
 :::theorem[Az AI is tévedhet]
-Amit az AI ír, azt mindig ellenőrizd, mielőtt átnézésre küldöd! Számold újra a feladatokat, nézd meg a mértékegységeket, és próbáld ki a szimulációt szélsőséges értékekkel is.
+Amit az AI ír, azt mindig ellenőrizd, mielőtt átnézésre küldöd! Számold újra a feladatokat, nézd meg a mértékegységeket, és próbáld ki a szimulációt szélsőséges értékekkel is. Jelszót soha ne írj szimulációba, akkor se, ha kéri!
 :::
 
 ## Mi van, ha…

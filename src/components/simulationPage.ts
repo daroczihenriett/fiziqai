@@ -58,7 +58,8 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--primary); 
 .readouts dd { margin: 0; font-weight: 700; }
 `;
 
-// WebRTC is the only way to the network that the policy below does not close
+// The policy below does not cover WebRTC. A hostile code can still get around this in a frame within
+// the frame, or with a prerender link, so nothing secret may ever get into a simulation.
 const script = `
 delete window.RTCPeerConnection;
 delete window.webkitRTCPeerConnection;
@@ -73,8 +74,8 @@ new ResizeObserver(() => send({type: 'height', height: document.body.offsetHeigh
 `;
 
 /**
- * A whole page around the code of the simulation. The policy blocks everything from the network, and
- * the one in docusaurus.config.ts keeps the frame from going to another page.
+ * A whole page around the code of the simulation. The policy blocks files and requests, and the one
+ * in docusaurus.config.ts keeps the frame from going to another page.
  */
 export function createPage(code: string): string {
   const colors = Object.entries(getColors()).map(([name, color]) => `${name}: ${color};`);

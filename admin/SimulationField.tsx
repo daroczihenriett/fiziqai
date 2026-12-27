@@ -44,7 +44,7 @@ export default function SimulationField({
     const newCode = await openSimulationDialog(code);
     if (newCode) {
       // Other lessons keep the old version, because their text belongs to that
-      const replace = isSaved && !isUsedElsewhere(name);
+      const replace = name.endsWith('.html.txt') && !isUsedElsewhere(name);
       const fileName = replace ? name.split('/').at(-1)! : createFileName(newCode);
       onChange(await addFile(new Blob([newCode], {type: 'text/plain'}), {name: fileName, replace}));
     }
