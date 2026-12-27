@@ -6,13 +6,14 @@ export const workerUrl =
 
 /**
  * The Worker only serves people who can edit the repository. This adds their GitHub token to every
- * request that goes there, including those of the CMS.
+ * request that goes there, including those of the CMS. The exception is the login itself, which the
+ * CMS renews every 8 hours: it does not accept this header, so the browser would block the request.
  */
 export function authorizeWorkerRequests() {
   const originalFetch = window.fetch;
   window.fetch = (input, init) => {
     const url = new URL(input instanceof Request ? input.url : input, location.href);
-    if (url.origin !== new URL(workerUrl).origin) {
+    if (url.origin !== new URL(workerUrl).origin || url.pathname === '/auth') {
       return originalFetch(input, init);
     }
     const request = new Request(input, init);
