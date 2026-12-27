@@ -76,6 +76,11 @@ const patches = [
     to: 'ss=(e=`static/images`)=>',
   },
   {
+    purpose: 'Adds the folder of the site to the public address of a file: /fiziqai/images/…',
+    from: 'return t?p:`${u}${p}`}',
+    to: 'return t?p:`${E.current._siteURL.replace(/\\/$/,``)}${p}`}',
+  },
+  {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',
     from: 'rs=(e,t)=>{let n={...oo},r=new Set;',
     to: 'rs=(e,t)=>{let n={},r=new Set;',
