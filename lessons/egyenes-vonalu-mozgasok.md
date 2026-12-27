@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: Egyenes vonalú mozgások
 topic: Mechanika
-status: in-progress
+status: review
 ---
 
 A mozgás leírásán azt értjük, hogy a test helyét kívánjuk minden pillanatban megadni egy másik testhez viszonyítva.
