@@ -120,7 +120,7 @@ body:not(:has(.content-editor [data-label='Mentés']:not([aria-disabled='true'])
 
 /* Long titles wrap earlier, so that all the columns fit on a laptop */
 .table-view [role='grid'] .grid-cell.title .label {
-  max-width: 280px !important;
+  max-width: 265px !important;
 }
 
 /* The help button opens the finished guide, so its file does not have to be in the menu */

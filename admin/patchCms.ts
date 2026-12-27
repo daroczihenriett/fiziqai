@@ -61,6 +61,11 @@ const patches = [
     to: 'if(a in globalThis.customColumns)return{type:`text`,value:globalThis.customColumns[a](t)};if(ua(a))return{type:`text`,value:Ta(e,t,{useTemplate:!0,template:a,useIndexFileLabel:!1})};',
   },
   {
+    purpose: 'Shows the time in the format of the language: 0:59 in Hungarian, instead of 12:59',
+    from: '{hour:`numeric`,minute:`numeric`,hour12:!0}',
+    to: '{hour:`numeric`,minute:`numeric`}',
+  },
+  {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',
     from: 'rs=(e,t)=>{let n={...oo},r=new Set;',
     to: 'rs=(e,t)=>{let n={},r=new Set;',
