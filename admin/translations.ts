@@ -8,6 +8,9 @@ Object.assign(texts, {
   search_all_assets: 'Keresés az összes médiafájl között',
   search_all_contents: 'Keresés a teljes tartalomban',
   searching_in_x: 'Itt kerestél: {$target}.',
+  // See patchCms.ts
+  warning_invalid_files:
+    'Csak képet lehet feltölteni: JPG, PNG, WebP, GIF, AVIF vagy HEIC formátumban. Ez SVG, PDF, videó vagy más fájl, vagy megsérült. Rajzból és ábrából készíts PNG-t vagy képernyőképet!',
   save_as_template: 'Mentés sablonként…',
   // Drafts are also in the cloud, see draftSync.ts
   draft_backup_saved: 'A nem mentett változtatásaidat megőriztük.',

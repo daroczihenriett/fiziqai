@@ -33,7 +33,7 @@ Minden tételnek van egy **állapota**. Ebből látszik, ki következik. Ha a sz
 - **Módosítás:** az előnézetben a **Szerkesztés** gomb odaugrik, ahol az adott részt átírhatod.
 - **Az első bekezdés** a kezdőlapon is megjelenik, ezért egy-két mondat legyen, képlet és kép nélkül.
 
-Tankönyvből ne tölts fel képet vagy szöveget, mert az oldal nyilvános. Készíts helyette saját rajzot, fotót vagy grafikont.
+Tankönyvből ne tölts fel képet vagy szöveget, mert az oldal nyilvános. Készíts helyette saját rajzot, fotót vagy grafikont. Csak kép tölthető fel (például JPG vagy PNG), SVG, PDF és videó nem.
 
 ## Mentés
 

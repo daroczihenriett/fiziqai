@@ -81,6 +81,12 @@ const patches = [
     to: 'return t?p:`${E.current._siteURL.replace(/\\/$/,``)}${p}`}',
   },
   {
+    purpose:
+      'Only accepts pictures and simulations. SVG, HTML and XML files can have scripts, which could read the GitHub login on the site. Videos and others would keep the place where they were taken.',
+    from: 'let[r,i]=e.type.split(`/`);if(r===`image`&&i===`svg+xml`)return t.svg?.optimize?new File([await i_(e)],e.name,{type:e.type}):e;let{sourceFormat:a,transformation:o}=await l1(e,t);',
+    to: 'let{sourceFormat:a,transformation:o}=await l1(e,t);if(/svg|html|xml/.test(e.type)||!a&&e.type!==`text/plain`)throw Error(`Not a picture`);',
+  },
+  {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',
     from: 'rs=(e,t)=>{let n={...oo},r=new Set;',
     to: 'rs=(e,t)=>{let n={},r=new Set;',
