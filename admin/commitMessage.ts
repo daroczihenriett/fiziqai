@@ -70,7 +70,9 @@ async function writeMessage(key: string): Promise<string | undefined> {
     // GitHub would take these for commands: [skip ci] stops the site from being updated
     .replace(/[[\]@#]/g, '')
     .split('\n');
-  return [`${title}: ${[...settings, summary].join(', ')}`, ...details].join('\n').trim();
+  // Such as `skip-checks: true` at the end
+  const list = details.filter((line) => line.startsWith('- '));
+  return [`${title}: ${[...settings, summary].join(', ')}`, '', ...list].join('\n').trim();
 }
 
 function describeSettings(before: Values, after: Values): string[] {
