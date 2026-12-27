@@ -3,6 +3,11 @@ import texts from '../node_modules/@sveltia/cms/locales/hu.json';
 // The Hungarian translation of the CMS is not complete. These texts are shown to the teacher.
 Object.assign(texts, {
   close: 'Bezárás',
+  // The only folder of the media library, see editor.css
+  global_assets: 'Képek',
+  search_all_assets: 'Keresés az összes médiafájl között',
+  search_all_contents: 'Keresés a teljes tartalomban',
+  searching_in_x: 'Itt kerestél: {$target}.',
   save_as_template: 'Mentés sablonként…',
   // Drafts are also in the cloud, see draftSync.ts
   draft_backup_saved: 'A nem mentett változtatásaidat megőriztük.',
@@ -32,6 +37,7 @@ Object.assign(texts, {
     dismiss: 'Rendben',
   },
 });
+texts.assets_dialog.folder.global = 'Képek';
 Object.assign(texts._sui.text_editor, {
   enter_fullscreen: 'Teljes képernyő',
   exit_fullscreen: 'Kilépés a teljes képernyőből',

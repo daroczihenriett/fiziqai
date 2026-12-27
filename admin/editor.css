@@ -128,6 +128,11 @@ body:not(:has(.content-editor [data-label='Mentés']:not([aria-disabled='true'])
   display: none;
 }
 
+/* Without the simulations, these are the same as the images, see patchCms.ts */
+.sui.option:has(> [data-label='Összes médiafájl']) {
+  display: none;
+}
+
 /* Formulas in the text */
 [data-component-name='x-formula'] {
   cursor: pointer;

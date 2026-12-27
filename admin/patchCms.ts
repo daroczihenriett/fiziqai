@@ -66,6 +66,16 @@ const patches = [
     to: '{hour:`numeric`,minute:`numeric`}',
   },
   {
+    purpose: 'Leaves the simulations out of the media library and its search. They have their own page.',
+    from: 'Yn=Te(()=>Jn.current.some(({workflow:e})=>e)?Jn.current.filter(({workflow:e})=>!e):Jn.current),Xn=Te(()=>Jn.current.some(e=>e.workflow&&!zQ(e))?Jn.current.filter(e=>!e.workflow||zQ(e)):Jn.current)',
+    to: 'Yn=Te(()=>Jn.current.filter(e=>!e.path.startsWith(`static/simulations/`))),Xn=Yn',
+  },
+  {
+    purpose: 'Opens the media library at the images, because all the files would be the same',
+    from: 'ss=(e=is)=>',
+    to: 'ss=(e=`static/images`)=>',
+  },
+  {
     purpose: 'Only offers the AI model in config.ts, not those that need the API key of another provider',
     from: 'rs=(e,t)=>{let n={...oo},r=new Set;',
     to: 'rs=(e,t)=>{let n={},r=new Set;',

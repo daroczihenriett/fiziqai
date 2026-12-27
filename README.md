@@ -37,7 +37,7 @@ Unsaved text is stored in the browser within about a second, and in the cloud a 
 
 The "Hiba vagy ötlet" button of the editor opens a GitHub issue (`.github/ISSUE_TEMPLATE/feedback.yml`), assigned to the developer. A commit with `Fixes #12` in its message closes it, and GitHub notifies the author.
 
-A simulation is one text file with its HTML, styles and script. The author has them made with AI in the editor, and `src/components/Simulation.tsx` runs them in a sandboxed frame, without access to the network or to the login of the author. The "Szimulációk" button of the editor opens `/szimulaciok`, a page of the site that lists all of them with the lessons that have them (`src/listSimulations.ts`). No other page links to it.
+A simulation is one text file with its HTML, styles and script. The author has them made with AI in the editor, and `src/components/Simulation.tsx` runs them in a sandboxed frame, without access to the network or to the login of the author. The "Szimulációk" button of the editor opens `/szimulaciok`, a page of the site that lists all of them with the lessons that have them (`src/listSimulations.ts`). No other page links to it. The media library only shows the images, because it does not know which lessons have a simulation, and would delete one without a warning.
 
 The simulations are HTML, but their names end in `.html.txt`, so that the server sends them as text, which browsers never run:
 
