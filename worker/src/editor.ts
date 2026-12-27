@@ -12,39 +12,49 @@ export async function getEditor(request: Request, env: Env): Promise<string | Re
     const origin = request.headers.get('Origin') ?? '';
     return /^http:\/\/localhost(:\d+)?$/.test(origin) ? 'local' : refuse(401, 'Not from localhost');
   }
-  const authorization = request.headers.get('Authorization');
-  if (!authorization) {
+  const token = request.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1];
+  if (!token) {
     return refuse(401, 'Not logged in');
   }
-  const checked = checkedTokens.get(authorization);
+  const checked = checkedTokens.get(token);
   if (checked && checked.expires > Date.now()) {
     return checked.editor;
   }
 
-  const answers = await Promise.all([
-    askGitHub('user', authorization),
-    askGitHub(`repos/${env.GITHUB_REPOSITORY}`, authorization),
-  ]);
-  if (answers.some(({status}) => status === 429 || status >= 500)) {
-    return refuse(503, 'GitHub is not available');
+  // Other websites where an editor logs in with GitHub have a token of theirs too. This only
+  // accepts the tokens of our own app, and tells whose they are.
+  const {GITHUB_CLIENT_ID: id, GITHUB_CLIENT_SECRET: secret} = env;
+  const tokenCheck = await askGitHub(`applications/${id}/token`, `Basic ${btoa(`${id}:${secret}`)}`, {
+    method: 'POST',
+    body: JSON.stringify({access_token: token}),
+  });
+  if (!tokenCheck.ok) {
+    return refuseLogin(tokenCheck);
   }
-  if (!answers.every(({ok}) => ok)) {
-    return refuse(401, 'Not logged in');
+  const repository = await askGitHub(`repos/${env.GITHUB_REPOSITORY}`, `Bearer ${token}`);
+  if (!repository.ok) {
+    return refuseLogin(repository);
   }
-  const [user, repository] = answers;
-  const {login} = await user.json<{login: string}>();
+  const {user} = await tokenCheck.json<{user: {login: string}}>();
   const {permissions} = await repository.json<{permissions?: {push: boolean}}>();
   if (!permissions?.push) {
     return refuse(401, 'Not an editor');
   }
-  checkedTokens.set(authorization, {editor: login, expires: Date.now() + cacheTime});
-  return login;
+  checkedTokens.set(token, {editor: user.login, expires: Date.now() + cacheTime});
+  return user.login;
 }
 
-function askGitHub(path: string, authorization: string): Promise<Response> {
+function askGitHub(path: string, authorization: string, init?: RequestInit): Promise<Response> {
   return fetch(`https://api.github.com/${path}`, {
+    ...init,
     headers: {Authorization: authorization, 'User-Agent': 'lesson-editor'},
   });
+}
+
+function refuseLogin({status}: Response): Response {
+  return status === 429 || status >= 500
+    ? refuse(503, 'GitHub is not available')
+    : refuse(401, 'Not logged in');
 }
 
 /** An error in the format of the Claude API, which the editor understands */

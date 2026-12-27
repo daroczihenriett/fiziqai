@@ -7,6 +7,8 @@ export {Drafts};
 
 export type Env = {
   ANTHROPIC_API_KEY: string;
+  GITHUB_CLIENT_ID: string;
+  GITHUB_CLIENT_SECRET: string;
   GITHUB_REPOSITORY: string;
   DRAFTS: DurableObjectNamespace<Drafts>;
   /** Set to "true" in .dev.vars, to use the Worker without logging in during development */
