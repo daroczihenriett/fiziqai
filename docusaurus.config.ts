@@ -4,6 +4,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 
 import {basePath, siteOrigin} from './settings';
+import {listSimulations} from './src/listSimulations';
 import {removeNotes} from './src/markdown/notes';
 import rehypeDecimalComma from './src/markdown/rehypeDecimalComma';
 import remarkLessonBlocks from './src/markdown/remarkLessonBlocks';
@@ -60,6 +61,8 @@ const config: Config = {
     preprocessor: ({fileContent}) => removeNotes(fileContent),
     hooks: {onBrokenMarkdownLinks: 'warn', onBrokenMarkdownImages: 'warn'},
   },
+
+  plugins: [listSimulations],
 
   presets: [
     [

@@ -4,7 +4,7 @@ import './translations';
 
 import CMS from '@sveltia/cms';
 
-import {repository} from '../settings';
+import {repository, simulationsPath} from '../settings';
 import {parseLesson} from '../src/markdown/parseLesson';
 import ChartTable from './ChartTable';
 import {describeCommits} from './commitMessage';
@@ -25,6 +25,12 @@ CMS.registerFieldType('simulation', SimulationField);
 CMS.registerPreviewTemplate('lessons', LessonPreview);
 CMS.registerPreviewTemplate('home', LessonPreview);
 CMS.registerPreviewTemplate('guide', LessonPreview);
+CMS.registerCustomPage({
+  id: 'simulations',
+  label: 'Szimulációk',
+  icon: 'science',
+  url: simulationsPath,
+});
 CMS.registerCustomPage({id: 'guide', label: 'Útmutató', icon: 'help', url: guidePath});
 // The form is .github/ISSUE_TEMPLATE/feedback.yml
 CMS.registerCustomPage({

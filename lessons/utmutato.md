@@ -61,6 +61,7 @@ A megjegyzések és a félkész tételek a GitHubon nyilvánosan olvashatók, ez
 - **✨ AI** gomb egy részen: átfogalmazza, lerövidíti vagy kijavítja azt a részt, ahogy kéred.
 - **✨ Írja meg az AI** a **+** menüben: új részt ír, például „kidolgozott feladat egy fékező autóról”.
 - **Szimuláció** a **+** menüben: válassz egy készet, vagy a **✨ Új készítése** gombbal írd le, mit mutasson. Ha elsőre nem jó, a **✨ Módosítás, átnevezés** gombbal kérhetsz változtatást: „legyen lassabb”, „mutassa a sebességet is”.
+- **Az összes szimulációt** a felső sávban a lombik ikonnal nyithatod meg (telefonon a ☰ menüben a **Szimulációk** sorral). Ott ki is próbálhatod őket, és látod, melyik tételben vannak.
 
 :::theorem[Az AI is tévedhet]
 Amit az AI ír, azt mindig ellenőrizd, mielőtt átnézésre küldöd! Számold újra a feladatokat, nézd meg a mértékegységeket, és próbáld ki a szimulációt szélsőséges értékekkel is.
